@@ -1,0 +1,68 @@
+// app/mac/page.tsx
+export const dynamic = 'force-dynamic';
+
+import pool from '@/lib/db';
+import { RowDataPacket } from 'mysql2';
+import { ArrowLongRightIcon } from '@heroicons/react/24/outline';
+import Link from 'next/link';
+import '../globals.css'; // Ensure global styles are imported
+import ProductNavigator from './ProductNavigator';
+type DataRow = {
+    id: number;
+    name: string;
+    price: number | null;
+    main_image: string;
+    colours: string | null;
+    color_images: string | null;
+    storage_variants: string | null;
+    Memory_variants: string | null;
+} & RowDataPacket;
+
+export default async function HomeWatch() {
+    const [rows] = await pool.query<DataRow[]>(
+        `
+        SELECT 
+            p.id,
+            p.name,
+            COALESCE(p.price, (
+                SELECT pv_sub.regular_price
+                FROM product_variations AS pv_sub
+                WHERE pv_sub.product_id = p.id
+                ORDER BY pv_sub.pv_id ASC
+                LIMIT 1
+            )) AS price,
+            COALESCE((
+                SELECT pi.img_name
+                FROM productImages AS pi
+                WHERE pi.product_id = p.id AND pi.\`primary\` = 1
+                ORDER BY pi.av_id ASC
+                LIMIT 1
+            ), 'default.jpg') AS main_image,
+            c.name AS category_name
+        FROM products AS p
+            LEFT JOIN ProductSubCategories AS psc ON psc.product_id = p.id
+            LEFT JOIN sub_category AS sc ON sc.id = psc.subcategory_id
+            LEFT JOIN ProductCategories AS pc ON pc.product_id = p.id
+            LEFT JOIN category AS c ON pc.category_id = c.id
+        WHERE p.published = 1 AND sc.name = "Apple Watch"
+        GROUP BY p.id, p.name, price, main_image, c.name;
+        `
+    );
+
+    return (
+        <div>
+            <ProductNavigator products={rows} category={"Apple Watch"} />
+            <div className="p-6 md:p-0 max-w-[2000px] mx-auto">
+                <div className='pl-6 md:pl-20 flex flex-col items-center'>
+                    <Link href="/Watch">
+                        <div className='flex items-center text-[#171717] mt-10'>
+                            <p>View More Apple Watches</p>
+                            <ArrowLongRightIcon className="w-5 h-5 ml-3" />
+                        </div>
+                    </Link>
+                </div>
+            </div>
+        </div>
+
+    );
+}

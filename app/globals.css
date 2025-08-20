@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+html, body {
+  background: #F5F5F7;
+  overflow-y: scroll;               /* Enable vertical scrolling */
+  -ms-overflow-style: none;        /* IE and Edge */
+  scrollbar-width: none;           /* Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;                   /* Chrome, Safari, Opera */
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.custom-richtext ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.custom-richtext li {
+  margin-bottom: 0.5rem;
+}
+
+
+.rich-text ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rich-text ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rich-text li {
+  margin-bottom: 0.5rem;
+}
+.scrollbar-hide {
+  overflow-y: hidden;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-wrapper {
+  overflow-x: auto;
+  scrollbar-width: none;    /* hide scrollbar in Firefox */
+  -ms-overflow-style: none; /* hide scrollbar in IE/Edge */
+  padding-left: 1.25rem;    /* mobile: 20px (1.25rem) */
+}
+
+.scroll-wrapper::-webkit-scrollbar {
+  display: none;            /* hide scrollbar in WebKit browsers */
+}
+
+@media (min-width: 768px) {
+  .scroll-wrapper {
+    padding-left: 5rem;     /* desktop: 80px (5rem) */
+  }
+}
+
+@media (min-width: 2000px) {
+  .scroll-wrapper {
+    padding-left: 200px;    /* ultra‑wide: 200px */
+  }
+}
+
+
+/* globals.css */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: #f2f2f2;
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    rgba(0,0,0,0) 0%,
+    rgba(255,255,255,0.6) 50%,
+    rgba(0,0,0,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}

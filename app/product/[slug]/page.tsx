@@ -1,0 +1,191 @@
+export const dynamic = 'force-dynamic';
+
+import pool from '@/lib/db';
+import { RowDataPacket } from 'mysql2';
+import ProductDetails from './ProductDetails';
+import Image from 'next/image';
+import AddToCartButton from './AddToCartButton';
+import MainDescription from './MainDescription';
+type ProductRow = {
+    id: number;
+    name: string;
+    description: string;
+    short_description: string;
+    inventory: number;
+    price: number | null;
+    main_image: string;
+    attribute_name: string;
+    attribute_type: number;
+    variants: string | null;
+    colours: string | null;
+    upsellProIds: string | null;
+} & RowDataPacket;
+type VariantGroup = {
+    attribute_name: string;
+    variants: string;
+};
+async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    const [rows] = await pool.query<ProductRow[]>(
+        `
+SELECT 
+  p.id,
+  p.name,
+  p.inventory,
+  p.short_description,
+  p.description,
+  COALESCE(p.price, (
+      SELECT pv_sub.regular_price
+      FROM product_variations AS pv_sub
+      WHERE pv_sub.product_id = p.id
+      ORDER BY pv_sub.pv_id ASC
+      LIMIT 1
+  )) AS price,
+(
+  SELECT pi.img_name
+  FROM productImages AS pi
+  WHERE pi.product_id = p.id
+    AND pi.primary = 1
+  ORDER BY pi.av_id ASC
+  LIMIT 1
+) AS main_image,
+
+  (
+      SELECT GROUP_CONCAT(pi.img_name)
+      FROM productImages pi
+      WHERE pi.product_id = p.id
+        AND pi.primary = 0
+        AND pi.av_id = (
+            SELECT MIN(pi2.av_id)
+            FROM productImages pi2
+            WHERE pi2.product_id = p.id
+        )
+  ) AS sub_images,
+  a.name AS attribute_name,
+  a.type AS attribute_type,
+GROUP_CONCAT(DISTINCT pu.upsellProId) AS upsellProIds,
+GROUP_CONCAT(
+  DISTINCT CONCAT(av.variant_name, ':', IFNULL(av.color_code, ''))
+  ORDER BY
+    CASE
+      WHEN av.variant_name LIKE '%TB%' THEN CAST(SUBSTRING_INDEX(av.variant_name, 'T', 1) AS UNSIGNED) * 1024
+      WHEN av.variant_name LIKE '%GB%' THEN CAST(SUBSTRING_INDEX(av.variant_name, 'G', 1) AS UNSIGNED)
+      ELSE 999999  -- Push unrecognized formats to the end
+    END
+) AS variants,
+  GROUP_CONCAT(DISTINCT av.color_code) AS colours
+FROM products AS p
+LEFT JOIN product_variant AS pv ON pv.product_id = p.id
+LEFT JOIN attribute_values AS av ON av.id = pv.variant_id
+LEFT JOIN attributes AS a ON a.id = av.attribute_id
+LEFT JOIN product_upSells AS pu ON pu.mainProductId = p.id
+WHERE p.id = ?
+GROUP BY p.id, a.name, a.type
+ORDER BY
+  CASE
+    WHEN a.type = 1 THEN 0
+    ELSE 1
+  END
+    `,
+        [slug]
+    );
+
+    const rawProduct = rows[0];
+    const product = {
+        ...rawProduct,
+        price: rawProduct.price ?? 0, // or handle this however makes sense (e.g., throw if null)
+    };
+    const variantGroups: VariantGroup[] = rows.map(row => ({
+        attribute_name: row.attribute_name,
+        variants: row.variants ?? ''
+    }));
+    if (!rows.length) {
+        return <div className="p-10">Product not found.</div>;
+    }
+    const upsellProductIds = rawProduct.upsellProIds
+        ? rawProduct.upsellProIds.split(',').map(id => parseInt(id)).filter(Boolean)
+        : [];
+
+    let upsellProducts: ProductRow[] = [];
+
+    if (upsellProductIds.length > 0) {
+        const [upsellRows] = await pool.query<ProductRow[]>(
+            `
+        SELECT 
+            id,
+            name,
+            COALESCE(price, (
+                SELECT pv_sub.regular_price
+                FROM product_variations AS pv_sub
+                WHERE pv_sub.product_id = products.id
+                ORDER BY pv_sub.pv_id ASC
+                LIMIT 1
+            )) AS price,
+(
+  SELECT pi.img_name
+  FROM productImages AS pi
+  WHERE pi.product_id = products.id
+    AND pi.primary = 1
+  ORDER BY pi.av_id ASC
+  LIMIT 1
+) AS main_image
+        FROM products
+        WHERE id IN (${upsellProductIds.map(() => '?').join(',')})
+        `,
+            upsellProductIds
+        );
+        upsellProducts = upsellRows;
+    }
+
+return (
+  <div className="p-3 md:p-20 2xl:pl-[10%] 2xl:pr-[10%] grid grid-cols-1 md:grid-cols-4 gap-10">
+    {/* ProductDetails – 75% */}
+    <div className="md:col-span-3">
+      <ProductDetails product={product} variantGroups={variantGroups} />
+    </div>
+
+    {/* UpsellProducts – 25% */}
+    <div className="md:col-span-1">
+      <p className="text-[18px] font-bold">You May Also Like This...</p>
+      {upsellProducts.length > 0 && (
+        <div className="grid grid-cols-1 gap-4 py-5">
+          {upsellProducts.map((item) => (
+            <div
+              key={item.id}
+              className="bg-white p-3 rounded-lg shadow flex gap-4 items-center"
+            >
+              <div className="w-[100px] h-[100px] flex-shrink-0 flex items-center justify-center">
+                <Image
+                  src={`https://web.thundermac.com/img/${item.main_image}`}
+                  alt={item.name}
+                  width={100}
+                  height={100}
+                  className="object-contain max-h-full"
+                />
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-medium">{item.name}</p>
+                <p className="text-[#0071E3] font-semibold text-[15px]">
+                  Rs {item.price}
+                </p>
+                <AddToCartButton
+                  productId={item.id}
+                  name={item.name}
+                  price={item.price ?? 0}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+
+    {/* MainDescription – below, still 75% */}
+    <div className="md:col-span-3">
+      <MainDescription product={product} />
+    </div>
+  </div>
+);
+}
+
+export default ProductPage
