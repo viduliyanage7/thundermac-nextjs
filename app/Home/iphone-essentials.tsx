@@ -87,7 +87,7 @@ export default function IPhoneEssentials() {
           </div>
 
           <Image
-            src="https://thundermac.b-cdn.net/iphone_accessories.webp"
+            src="https://Thundermac-Images.b-cdn.net/iphone_accessories.webp"
             alt="iPhone Accessories"
             width={760}
             height={430}

@@ -85,7 +85,7 @@ export default function WatchEssentials() {
           </div>
 
           <Image
-            src="https://thundermac.b-cdn.net/watch-accessories.webp"
+            src="https://Thundermac-Images.b-cdn.net/watch-accessories.webp"
             alt="Premium Apple Watch accessories"
             width={760}
             height={430}
