@@ -80,7 +80,7 @@ GROUP_CONCAT(
             <ProductNavigator products={rows} category={"Mac Mini & Mac Studio"} />
             <div className="p-6 md:p-0 max-w-[2000px] mx-auto">
                 <div className='pl-6 md:pl-20 flex flex-col items-center'>
-                    <Link href="/mac/mac-mini">
+                    <Link href="/Mac/mac-mini">
                         <div className='flex items-center text-[#171717] mt-10'>
                             <p>View More Mac Minis & Mac Studios</p>
                             <ArrowLongRightIcon className="w-5 h-5 ml-3" />
