@@ -19,7 +19,9 @@ function VideoSlide({ video, active }: { video: VideoItem; active: boolean }) {
     if (!el) return;
     hlsRef.current?.destroy();
 
-    if (Hls.isSupported()) {
+    if (video.hlsUrl.endsWith('.mp4')) {
+      el.src = video.hlsUrl;
+    } else if (Hls.isSupported()) {
       const hls = new Hls({ autoStartLoad: true });
       hls.loadSource(video.hlsUrl);
       hls.attachMedia(el);
@@ -28,7 +30,7 @@ function VideoSlide({ video, active }: { video: VideoItem; active: boolean }) {
       el.src = video.hlsUrl;
     }
 
-    return () => { hlsRef.current?.destroy(); };
+    return () => { hlsRef.current?.destroy(); el.removeAttribute('src'); el.load(); };
   }, [video.hlsUrl]);
 
   useEffect(() => {
@@ -77,17 +79,23 @@ export default function HomeCarousel() {
     setCurrent(0);
 
     const type = isMobile ? "mobile" : "desktop";
+    const appleVideo: VideoItem = {
+      guid: `apple-vapor-${type}`,
+      title: "Apple hero video",
+      hlsUrl: `https://www.apple.com/105/media/us/home/2026/8516391c-1e00-4c98-a415-70f4a42024dc/anim/vapor/${isMobile ? 'small' : 'large'}_2x.mp4`,
+      posterUrl: "",
+    };
 
     fetch(`/api/hhs-videos?type=${type}`)
       .then((r) => r.json())
       .then((data) => {
         if (!cancelled) {
-          setVideos(data.videos ?? []);
+          setVideos([appleVideo, ...(data.videos ?? [])]);
           setLoading(false);
         }
       })
       .catch(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) { setVideos([appleVideo]); setLoading(false); }
       });
 
     return () => { cancelled = true; };
