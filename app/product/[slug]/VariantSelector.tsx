@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Bag } from '@phosphor-icons/react';
+import { Bag, WhatsappLogoIcon } from '@phosphor-icons/react';
 import { useRouter } from "next/navigation";
 
 type VariantItem = {
@@ -23,6 +23,7 @@ type Props = {
     setImages: (mainImage: string, subImages: string) => void;
     inventory: number;
     pre_order: boolean;
+    productName: string;
 };
 
 export default function VariantSelector({ variantGroups, price: initialPrice, id, setImages, pre_order, inventory }: Props) {
@@ -131,18 +132,27 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
         setLoading(true);
 
         const formData = new FormData(event.currentTarget);
+        const name = formData.get("name");
+        const phone = formData.get("phone");
+        const email = formData.get("email");
+
+        // Format and open WhatsApp message
+        const message = `Hello, I am interested in your product.\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nProduct ID: ${id}\nVariants: ${selectedVariantsString}`;
+        const whatsappUrl = `https://wa.me/94765339172?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
 
         const res = await fetch("/api/checkout", {
             method: "POST",
             body: JSON.stringify({
-                name: formData.get("name"),
-                phone: formData.get("phone"),
-                email: formData.get("email"),
-                productId:id,
-                variants:selectedVariantsString,
+                name: name,
+                phone: phone,
+                email: email,
+                productId: id,
+                variants: selectedVariantsString,
             }),
             headers: { "Content-Type": "application/json" },
         });
+
 
         setLoading(false);
 
@@ -294,12 +304,13 @@ const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
                             <button
                                 type="submit"
                                 disabled={!inStock}
-                                className={`cursor-pointer w-full h-[47px] rounded-lg font-medium ${inStock
-                                    ? 'bg-[#0071E3] text-white'
+                                className={`cursor-pointer w-full h-[47px] rounded-lg font-medium flex items-center justify-center gap-2 ${inStock
+                                    ? 'bg-green-500 text-white'
                                     : 'bg-[#010101] text-gray-100 cursor-not-allowed opacity-80'
                                     }`}
                             >
-                                {loading ? "Submitting..." : "Submit"}
+                                <WhatsappLogoIcon size={22} />
+                                {loading ? "Openning Whatsapp..." : "Order Via Whatsapp"}
                             </button>
 
                         </div>

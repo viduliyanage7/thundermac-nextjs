@@ -30,6 +30,8 @@ export const storefrontPages = {
   "/iphone/iphone-16-pro": "iPhone 16 Pro",
   "/iphone/iphone-17": "iPhone 17",
   "/iphone/iphone-17-pro": "iPhone 17 Pro",
+  "/iphone/iphone-18-pro": "iPhone 18 Pro",
+  "/iphone/iphone-duo": "iPhone Duo",
   "/iphone/iphone-accessories": "iPhone Accessories",
   "/iphone/iphone-air": "iPhone Air",
   "/iphone": "iPhone Prices in Sri Lanka",

@@ -1,18 +1,14 @@
 'use client';
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useMemo } from 'react';
 import Image from 'next/image';
 import VariantSelector from './VariantSelector';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
-import {
-  Editor,
-  EditorState,
-} from "draft-js";
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { convertFromRaw } from 'draft-js';
+import { draftRawToHtml } from '@/lib/draft';
 type Product = {
   id: number;
   name: string;
@@ -38,18 +34,10 @@ type Props = {
 
 export default function ProductDetails({ product, variantGroups }: Props) {
   const [mainImage, setMainImageState] = useState<string>(product.main_image);
-  const [shortdescription, setShortdescription] = useState(() => {
-    try {
-      const raw = typeof product.short_description === 'string'
-        ? JSON.parse(product.short_description)
-        : product.short_description;
-
-      const contentState = convertFromRaw(raw);
-      return EditorState.createWithContent(contentState);
-    } catch {
-      return EditorState.createEmpty();
-    }
-  });
+  const shortDescriptionHtml = useMemo(
+    () => draftRawToHtml(product.short_description),
+    [product.short_description]
+  );
 
   const [subImages, setSubImages] = useState<string[]>(
     product.sub_images ? product.sub_images.split(',') : []
@@ -98,7 +86,10 @@ export default function ProductDetails({ product, variantGroups }: Props) {
           </div>
 
           <Swiper
+          key={`${mainImage}-${subImages.join(',')}`}
             modules={[Navigation, Pagination]}
+            observer={true}
+            observeParents={true}
             onSwiper={(swiper) => {
               setTimeout(() => {
                 if (
@@ -121,7 +112,7 @@ export default function ProductDetails({ product, variantGroups }: Props) {
             }}
 
             pagination={{ clickable: true }}
-            loop={true}
+            loop={subImages.length > 0}
             spaceBetween={10}
             slidesPerView={1}
             className="w-full"
@@ -133,7 +124,6 @@ export default function ProductDetails({ product, variantGroups }: Props) {
                 width={324}
                 height={187}
                 className="object-contain mb-4"
-                onClick={() => setMainImage(product.main_image)}
               />
             </SwiperSlide>
             {subImages.map((image, index) => (
@@ -144,7 +134,6 @@ export default function ProductDetails({ product, variantGroups }: Props) {
                   width={324}
                   height={187}
                   className="object-contain mb-4"
-                  onClick={() => setMainImage(image)}
                 />
               </SwiperSlide>
             ))}
@@ -186,10 +175,12 @@ export default function ProductDetails({ product, variantGroups }: Props) {
           id={product.id}
           pre_order={product.pre_order}
           inventory={product.inventory} 
+          productName={product.name}
         />
-        <div className="rich-text text-sm text-[#6E6E73] mt-10">
-          <Editor editorState={shortdescription} onChange={setShortdescription} readOnly={true} />
-        </div>
+        <div
+          className="rich-text text-sm text-[#6E6E73] mt-10"
+          dangerouslySetInnerHTML={{ __html: shortDescriptionHtml }}
+        />
 
 
       </div>
