@@ -6,20 +6,20 @@ export default function Categories() {
 
   const macItems = [
     { src: "/Home/Categories/Mac.webp", label: "Mac", width: 72, height: 30, path: "/mac" },
-    { src: "/Home/Categories/iPhone.webp", label: "iPhone", width: 72, height: 32, path: "/iPhone" },
-    { src: "/Home/Categories/iPad.webp", label: "iPad", width: 42, height: 50, path: "/iPad" },
-    { src: "/Home/Categories/AppleWatch.webp", label: "Apple Watch", width: 18, height: 7, path: "/Watch" },
-    { src: "/Home/Categories/AirPods.webp", label: "AirPods", width: 28, height: 14, path: "/AirPods" },
+    { src: "/Home/Categories/iPhone.webp", label: "iPhone", width: 72, height: 32, path: "/iphone" },
+    { src: "/Home/Categories/iPad.webp", label: "iPad", width: 42, height: 50, path: "/ipad" },
+    { src: "/Home/Categories/AppleWatch.webp", label: "Apple Watch", width: 18, height: 7, path: "/watch" },
+    { src: "/Home/Categories/AirPods.webp", label: "AirPods", width: 28, height: 14, path: "/airpods" },
 
-    { src: "/Home/Categories/AirTags.webp", label: "AirTag", width: 90, height: 49, path: "/AirTag" },
-    { src: "/Home/Categories/AppleTV.webp", label: "Apple TV", width: 33, height: 34, path: "Apple" },
-    { src: "/Home/Categories/HomePod.webp", label: "HomePod", width: 33, height: 34, path: "accessories" },
-    
-    { src: "/Home/Categories/Accesories.webp", label: "Accesories", width: 33, height: 34, path: "/Accessories" },
+    { src: "/Home/Categories/AirTags.webp", label: "AirTag", width: 90, height: 49, path: "/iphone/airtag" },
+    { src: "/Home/Categories/AppleTV.webp", label: "Apple TV", width: 33, height: 34, path: "/tv-home" },
+    { src: "/Home/Categories/HomePod.webp", label: "HomePod", width: 33, height: 34, path: "/tv-home/homepod" },
+
+    { src: "/Home/Categories/Accessories.webp", label: "Accessories", width: 33, height: 34, path: "/accessories" },
   ];
 
   return (
-<div className="overflow-x-scroll bg-[#f5f5f7] py-4 px-10 mt-15 text-black pl-6 md:pl-20 mt-10 scrollbar-hide">
+    <div className="overflow-x-scroll bg-[#f5f5f7] py-4 px-10 mt-15 text-black pl-6 md:pl-20 mt-10 scrollbar-hide">
 
       <div className="flex gap-10 items-center justify-center w-max mx-auto">
         {macItems.map((item, index) => {

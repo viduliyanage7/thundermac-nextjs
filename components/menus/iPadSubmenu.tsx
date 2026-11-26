@@ -31,19 +31,19 @@ export default function TvSubmenu() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => setIsVisible(true), 200); // delay for effect
+    setTimeout(() => setIsVisible(true)); // delay for effect
   }, []);
 
 
   return (
     <div
-      className={`transition-all duration-700 ease-in-out transform ${isVisible ? 'translate-y-0 opacity-100' : '-translate-y-10 opacity-0'
+      className={`h-[140px] transition-all duration-300 ease-in-out transform ${isVisible ? 'translate-y-0 opacity-100' : '-translate-y-10 opacity-0'
         } absolute top-full left-0 right-0 md:z-50 bg-black py-4 text-white shadow-md`}
     >
       <div className="overflow-x-auto px-10">
-        <div className="flex gap-10 items-center justify-center w-max mx-auto">
+        <div className="flex gap-15 items-center justify-center w-max mx-auto">
           {Items.map((item, index) => {
-            const href = `/iPad/${item.path}`;
+            const href = `/ipad/${item.path}`;
             const hrefLower = href.toLowerCase();
             const isSelected =
               current === hrefLower || current.startsWith(`${hrefLower}/`); // also highlight nested routes
@@ -65,7 +65,7 @@ export default function TvSubmenu() {
                   >
                     <Image src={item.src} alt={item.label} width={item.width} height={item.height} />
                   </div>
-                  <p className={`w-[80px] text-xs mt-2  ${isSelected ? 'text-blue-500' : 'text-white'}`}>{item.label}</p>
+                  <p className={`w-[90px] text-[14px] mt-2  ${isSelected ? 'text-blue-500' : 'text-white'}`}>{item.label}</p>
                 </div>
               </Link>
             );

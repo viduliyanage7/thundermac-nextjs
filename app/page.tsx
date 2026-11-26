@@ -1,83 +1,84 @@
-export const dynamic = 'force-dynamic';
+import { storefrontMetadata } from '@/lib/seo';
+
+export const revalidate = 60;
 
 import Hero from '@/components/Hero/Hero';
-import HomeiPhone from './Home/iPhone';
 import Image from 'next/image';
-import HomeMacBook from './Home/macbook';
-import HomeiMac from './Home/imac';
-import HomeIpad from './Home/iPad';
-import HomeWatch from './Home/watch';
-import HomeMacMini from './Home/mac-mini';
-import Categories from './Home/categories';
-import LatestProducts from './Home/latestProducts';
-import MacEssentialsWrapper from './Home/mac-EssentialsWrapper';
-import IphoneEssentialsWrapper from './Home/iphone-EssentialsWrapper';
-import WatchEssentialsWrapper from './Home/watch-EssentialsWrapper';
+import Categories from './home/categories';
+import LatestProducts from './home/latestProducts';
 
+import HomeiPhone from './home/iPhone';
+import HomeMacBookAir from './home/macbook-air';
+import HomeiMac from './home/imac';
+import HomeIpad from './home/iPad';
+import HomeWatch from './home/watch';
+import HomeMacMini from './home/mac-mini';
+import MacEssentialsWrapper from './home/mac-essentials';
+import IphoneEssentialsWrapper from './home/iphone-essentials';
+import WatchEssentialsWrapper from './home/watch-essentials';
+import HomeMacBookPro from './home/macbook-pro';
+
+export const metadata = storefrontMetadata("/");
 
 const LatestProductDetails = [
-  { id: 1, img: "/Home/LatestProducts/iPhone-16-pro.webp", Title: "iPhone 16 Pro", AI: "True", Description: "With a titanium design, A19 chip, and advanced pro camera.", Text: 'White', Link: "/iPhone" },
-  { id: 2, img: "/Home/LatestProducts/Macbook-Air.webp", Title: "MacBook Air", AI: "True", Description: "With a fanless M4 chip, thin body and stunning Retina display.", Text: 'Black', Link: "/mac" },
-  { id: 3, img: "/Home/LatestProducts/iPad-Air.webp", Title: "iPad Air", AI: "True", Description: "With a sleek build, M2 chip and an edge-to-edge Liquid Retina display.", Text: 'Black', Link: "/iPad" },
-  { id: 4, img: "/Home/LatestProducts/Apple-Watch-10.webp", Title: "Apple Watch Series 10", AI: "False", ShortDescription: "Thinstant classic.", Description: "With a refined design, new sensors and a crisp always-on display.", Text: 'Black', Link: "/Watch" },
-  { id: 5, img: "/Home/LatestProducts/iPhone-16e.webp", Title: "iPhone 16e", AI: "True", Description: "With a compact body, A17 chip and AI-smart camera features.", Text: 'Black', Link: "/iPhone" },
-  { id: 6, img: "/Home/LatestProducts/iPad.webp", Title: "iPad", AI: "False", ShortDescription: "Lovable. Drawable. Magical.", Description: "With vibrant colors, Apple Pencil support, and a fun, creative experience.", Text: 'Black', Link: "/iPad" },
-  { id: 7, img: "/Home/LatestProducts/Mac-studio.webp", Title: "Mac Studio", AI: "True", Description: "With ultra-fast M4 Ultra chip, compact build, and pro-grade performance.", Text: 'Black', Link: "/mac" },
-  { id: 8, img: "/Home/LatestProducts/iPhone-16.webp", Title: "iPhone 16", AI: "True", Description: "With a sleek design, A18 chip, and a dual camera powered by Apple Intelligence.", Text: 'White', Link: "/iPhone" },
-  { id: 9, img: "/Home/LatestProducts/Apple-watch-ultra-2.webp", Title: " Apple Watch Ultra 2", AI: "False", ShortDescription: "New finish. Never quit.", Description: "With a titanium case, bright display, and new gesture controls.", Text: 'White', Link: "/mac" },
+  { id: 1, img: "https://thundermac.b-cdn.net/macbook_neo.jpeg", Title: "MacBook Neo", AI: "True", Description: "The magic of Mac at a surprising price.", Text: 'black', Link: "/iphone", bg:"#ffffffff" },
+  { id: 2, img: "https://thundermac.b-cdn.net/iphone_17e.jpeg", Title: "iPhone 17e", AI: "True", Description: "Feature stacked. Value packed.", Text: 'black', Link: "/iphone", bg:"#ffffffff" },
+  { id: 3, img: "https://thundermac.b-cdn.net/macbook_pro.jpeg", Title: "MacBook Pro", AI: "True", Description: "Now with M5, M5 Pro, and M5 Max.", Text: 'white', Link: "/iphone", bg:"#000000" },
+  { id: 4, img: "https://thundermac.b-cdn.net/macbook_air.jpeg", Title: "MacBook Air", AI: "True", Description: "Now supercharged by M5.", Text: 'black', Link: "/iphone", bg:"#FFFFFF" },
+  { id: 5, img: "https://thundermac.b-cdn.net/ipad.jpeg", Title: "iPad Air", AI: "True", Description: "Now supercharged by M4.", Text: 'black', Link: "/iphone", bg:"#FFFFFF" },
+  { id: 6, img: "https://thundermac.b-cdn.net/studio_display.jpeg", Title: "Studio Display", AI: "True", Description: "A sight to be bold.", Text: 'black', Link: "/iphone", bg:"#FFFFFF" },
+  { id: 7, img: "https://thundermac.b-cdn.net/studio_display_xdr.jpeg", Title: "Studio Display XDR", AI: "True", Description: "Pixel sharpener.", Text: 'White', Link: "/iphone", bg:"rgb(0, 0, 0)" },
+  { id: 8, img: "https://thundermac.b-cdn.net/iphone-17-pro.jpeg", Title: "iPhone 17 Pro", AI: "True", Description: "All out Pro.", Text: 'White', Link: "/iphone", bg:"rgb(0, 0, 0)" },
+  { id: 9, img: "https://thundermac.b-cdn.net/apple-watch-11.jpeg", Title: "Apple Watch Series 11", AI: "True", Description: "The ultimate way to watch your health.", Text: 'black', Link: "/iphone", bg:"#FFFFFF" },
+  { id: 10, img: "https://thundermac.b-cdn.net/iphone-17.jpeg", Title: "iPhone 17", AI: "True", Description: "Magichromatic.", Text: 'black', Link: "/iphone", bg:"#FFFFFF" },
+  { id: 11, img: "https://thundermac.b-cdn.net/iphone-air.jpeg", Title: "iPhone Air", AI: "True", Description: "The thinnest iPhone ever.", Text: 'black', Link: "/iphone", bg:"#FFFFFF" },
+  { id: 12, img: "https://thundermac.b-cdn.net/watch-SE.jpeg", Title: "Apple Watch SE 3", AI: "True", Description: "Walk it. Talk it. Track it. Love it.", Text: 'black', Link: "/iphone", bg:"#FFFFFF" },
 ];
 
-export default async function HomePage() {
+export default function HomePage() {
   return (
-    <div className='mt-13'>
-      <Hero />
+    <div className="mt-13">
+      <div className='h-[100vh]'>
+        <Hero />
+      </div>
+
       <Categories />
+
       <div>
-        <div className="p-6 md:p-0 max-w-[2000px] mx-auto flex justify-between items-center pl-6 pr-6 md:pl-20">
-          <p className="text-[40px] font-bold text-left mt-10 mb-10">Latest Products</p>
+        <div className="p-6 md:p-0 max-w-[2000px] mx-auto flex gap-3 items-center pl-6 pr-6 md:pl-20">
+          <p className="text-[15px] md:text-[40px] font-bold mt-10 mb-10">Be the First.</p>
+          <p className="text-[15px] md:text-[40px] font-bold text-[#0071E3] mt-10 mb-10">Pre-Order</p>
+          <p className="text-[15px] md:text-[40px] font-bold mt-10 mb-10">Your New iPhone</p>
         </div>
+
         <LatestProducts details={LatestProductDetails} />
       </div>
+
       <HomeiPhone />
       <IphoneEssentialsWrapper />
-      <HomeMacBook />
+      <HomeMacBookAir />
+      <HomeMacBookPro />
+
       <div className="w-full mt-10">
-        <Image
-          src="/Home/Apple-Mac-mini-home-banner.webp"
-          alt="Mac Essentials"
-          width={1054}
-          height={202}
-          className="object-contain w-full h-auto"
-          priority
-        />
+        <Image src="https://thundermac.b-cdn.net/Apple-Mac-mini-home-banner.webp" alt="Mac Essentials" width={1054} height={202} className="object-contain w-full h-auto" />
       </div>
+
       <HomeMacMini />
+
       <div className="w-full mt-10">
-        <Image
-          src="/Home/Apple-iMac-home-banner.webp"
-          alt="Mac Essentials"
-          width={1054}
-          height={202}
-          className="object-contain w-full h-auto"
-          priority
-        />
+        <Image src="https://thundermac.b-cdn.net/Apple-iMac-home-banner.webp" alt="iMac Banner" width={1054} height={202} className="object-contain w-full h-auto" />
       </div>
+
       <HomeiMac />
       <MacEssentialsWrapper />
       <HomeIpad />
+
       <div className="w-full mt-10">
-        <Image
-          src="/Home/Apple-Watch-home-banner.webp"
-          alt="Mac Essentials"
-          width={1054}
-          height={202}
-          className="object-contain w-full h-auto"
-          priority
-        />
+        <Image src="https://thundermac.b-cdn.net/Apple-Watch-home-banner.webp" alt="Watch Banner" width={1054} height={202} className="object-contain w-full h-auto" />
       </div>
+
       <HomeWatch />
       <WatchEssentialsWrapper />
-      
     </div>
   );
 }

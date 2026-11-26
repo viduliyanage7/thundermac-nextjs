@@ -86,6 +86,7 @@ export default function HomePage() {
                 width={760}
                 height={430}
                 className="w-full h-58 object-cover rounded-xl"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
 
             <h2 className="pl-2 text-[25px] font-bold mb-4 mt-5">{category} Repairs</h2>

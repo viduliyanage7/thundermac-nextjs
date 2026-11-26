@@ -1,101 +1,110 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { useMobileViewport, useVideoSource } from "@/components/Hero/useVideoSource";
 
-const lerp = (start: number, end: number, t: number) => start + (end - start) * t;
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-const InteractiveVideo: React.FC = () => {
+export default function InteractiveVideo() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const videoRef = useRef<HTMLVideoElement>(null);
-    const [scrollY, setScrollY] = useState(0);
-    const [videoSrc, setVideoSrc] = useState('/Mac/mac_trailer.mp4'); // default desktop
-    const currentRef = useRef({ padding: 0, borderRadius: 0 });
+    const frameRef = useRef<HTMLDivElement>(null);
 
-    const SCROLL_THRESHOLD = 220;
+    const scrollYRef = useRef(0);
+    const animRAF = useRef<number | null>(null);
+    const scheduled = useRef(false);
 
-    // Handle screen size for video source
+    const videoRef = useRef<HTMLVideoElement | null>(null);
+    const isMobile = useMobileViewport();
+    const source = isMobile
+        ? "https://vz-df10def1-2f0.b-cdn.net/133d6046-5a3a-412c-b559-ea67902e5a73/playlist.m3u8"
+        : "https://vz-df10def1-2f0.b-cdn.net/16f56264-6914-4260-ba7c-fb1e6601fa5e/playlist.m3u8";
+    useVideoSource(videoRef, isMobile === null ? null : source);
+
+    // ---- Scroll-driven animation without perpetual loop ----
     useEffect(() => {
-        const handleResize = () => {
-            setVideoSrc(window.innerWidth < 768
-                ? '/TV/tv-hero-mobile.mp4'
-                : '/TV/tv-hero.mp4'
-            );
-        };
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
-    // Scroll listener
-    useEffect(() => {
-        const handleScroll = () => setScrollY(window.scrollY);
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    // Smooth animation for padding & radius
-    useEffect(() => {
-        let animationFrame: number;
-
-        const animate = () => {
-            const effectiveScroll = Math.max(0, scrollY - SCROLL_THRESHOLD);
-            const clampedScroll = Math.min(effectiveScroll, 150);
-
-            const screenWidth = window.innerWidth;
-            const maxPadding = screenWidth < 768 ? 30 : 80;
-            const maxRadius = screenWidth < 768 ? 20 : 20; // 🔑 Rounded corner size
-
-            const targetPadding = (clampedScroll / 150) * maxPadding;
-            const targetRadius = (clampedScroll / 150) * maxRadius;
-
-            currentRef.current.padding = lerp(currentRef.current.padding, targetPadding, 0.05);
-            currentRef.current.borderRadius = lerp(currentRef.current.borderRadius, targetRadius, 0.05);
-
-            const container = containerRef.current;
-            if (container) {
-                container.style.padding = `${currentRef.current.padding}px`;
-                container.style.borderRadius = `${currentRef.current.borderRadius}px`;
+        const onScroll = () => {
+            scrollYRef.current = window.scrollY;
+            if (!scheduled.current) {
+                scheduled.current = true;
+                animRAF.current = requestAnimationFrame(runAnimationStep);
             }
+        };
 
+        const runAnimationStep = () => {
+            scheduled.current = false;
+
+            const SCROLL_THRESHOLD = 220;
+            const MAX_RANGE = 150;
+
+            const effective = Math.max(0, scrollYRef.current - SCROLL_THRESHOLD);
+            const clamped = Math.min(effective, MAX_RANGE);
+
+            const isMobile = window.innerWidth < 768;
+            const maxRadius = isMobile ? 20 : 20;
+            const maxScaleInset = isMobile ? 0.06 : 0.11; // visual “padding” via scale
+
+            const t = clamped / MAX_RANGE;
+
+            const targetRadius = maxRadius * t;
+            const targetScale = 1 - maxScaleInset * t;
+
+            const frame = frameRef.current;
             const video = videoRef.current;
+
+            if (frame) {
+                const prevScale = parseFloat(frame.dataset.scale || '1');
+                const nextScale = lerp(prevScale, targetScale, 0.12);
+                frame.style.transform = `scale(${nextScale})`;
+                frame.dataset.scale = String(nextScale);
+            }
             if (video) {
-                video.style.borderRadius = `${currentRef.current.borderRadius}px`;
+                const prevR = parseFloat(video.dataset.r || '0');
+                const nextR = lerp(prevR, targetRadius, 0.12);
+                video.style.borderRadius = `${nextR}px`;
+                video.dataset.r = String(nextR);
             }
 
-            animationFrame = requestAnimationFrame(animate);
+            // stop requesting frames unless another scroll arrives
+            animRAF.current = null;
         };
 
-        animate();
-        return () => cancelAnimationFrame(animationFrame);
-    }, [scrollY]);
+        // passive listener to avoid blocking scrolling
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            if (animRAF.current) cancelAnimationFrame(animRAF.current);
+        };
+    }, []);
 
     return (
         <div
             ref={containerRef}
-            className="w-full h-full overflow-hidden relative cursor-pointer"
+            className="w-full h-auto overflow-hidden relative"
             style={{ boxSizing: 'border-box' }}
         >
-            <video
-                ref={videoRef}
-                muted
-                autoPlay
-                playsInline
-                preload="auto"
-                src={videoSrc}
-                style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    borderRadius: `${currentRef.current.borderRadius}px`,
-                }}
-                onClick={() => {
-                    const video = videoRef.current;
-                    if (video?.paused) video.play();
-                    else video?.pause();
-                }}
-            />
+            {/* frame wrapper for scale transform (no layout thrash) */}
+            <div
+                ref={frameRef}
+                className="relative z-20"
+                style={{ transformOrigin: 'center', willChange: 'transform' }}
+            >
+                <div className="relative w-full h-screen overflow-hidden">
+                <video
+                    ref={videoRef}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    autoPlay
+                    muted
+                    playsInline
+                    loop
+                    poster={
+                        isMobile
+                            ? "https://vz-df10def1-2f0.b-cdn.net/133d6046-5a3a-412c-b559-ea67902e5a73/thumbnail.jpg"
+                            : "https://vz-df10def1-2f0.b-cdn.net/16f56264-6914-4260-ba7c-fb1e6601fa5e/thumbnail.jpg"
+                    }
+                />
+                </div>
+            </div>
         </div>
     );
-};
+}
 
-export default InteractiveVideo;

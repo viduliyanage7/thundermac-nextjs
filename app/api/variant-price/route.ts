@@ -25,9 +25,9 @@ export async function POST(req: NextRequest) {
       HAVING COUNT(DISTINCT av.variant_name) = ?
     ) matched ON matched.pv_id = pv.pv_id
     WHERE pv.product_id = ?
+    ORDER BY pv.pv_id
     LIMIT 1
   `;
-
   try {
     const [rows] = await pool.query<RowDataPacket[]>(query, [
       ...selectedVariants,

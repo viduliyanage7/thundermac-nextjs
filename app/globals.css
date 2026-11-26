@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+
+
 html, body {
   background: #F5F5F7;
   overflow-y: scroll;               /* Enable vertical scrolling */
@@ -102,3 +104,4 @@ summary::-webkit-details-marker {
   background-size: 200% 100%;
   animation: shimmer 1.2s infinite;
 }
+

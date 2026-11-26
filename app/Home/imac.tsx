@@ -16,6 +16,8 @@ type DataRow = {
     color_images: string | null;
     storage_variants: string | null;
     Memory_variants: string | null;
+    Connectivity_variants : string | null;
+    case_size_variants: string | null;
 } & RowDataPacket;
 
 export default async function HomeiMac() {
@@ -69,7 +71,8 @@ GROUP_CONCAT(
             LEFT JOIN attributes a ON a.id = av.attribute_id
             LEFT JOIN productImages pi ON pi.av_id = av.id AND pi.product_id = p.id AND pi.\`primary\` = 1
         WHERE p.published = 1 AND sc.name = "iMac"
-        GROUP BY p.id, p.name, price, main_image, c.name;
+        GROUP BY p.id, p.name, price, main_image, c.name
+        ORDER BY p.sort_order;
         `
     );
 

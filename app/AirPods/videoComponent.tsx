@@ -1,63 +1,52 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
-const lerp = (start: number, end: number, t: number) => start + (end - start) * t;
-
-const InteractiveVideo: React.FC = () => {
+export default function InteractiveVideo() {
     const videoRef = useRef<HTMLVideoElement>(null);
-    const scrollRef = useRef(0);
-    const currentRef = useRef({ padding: 0, borderRadius: 0 });
-    const [isMobile, setIsMobile] = useState(false);
 
-    const SCROLL_THRESHOLD = 50;
-
-    // ✅ Handle mobile/desktop screen size
     useEffect(() => {
-        const handleResize = () => setIsMobile(window.innerWidth < 768);
-        handleResize(); 
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+        const video = videoRef.current;
+        if (!video) return;
 
-    // ✅ Scroll listener (no re-renders)
-    useEffect(() => {
-        const handleScroll = () => {
-            scrollRef.current = window.scrollY;
+        const mobile = window.matchMedia('(width < 768px)');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let frame = 0;
+        let visible = false;
+
+        const update = () => {
+            frame = 0;
+            const progress = reducedMotion.matches ? 0 : Math.min(Math.max(window.scrollY - 50, 0), 150) / 150;
+            video.style.padding = `${progress * (mobile.matches ? 30 : 80)}px`;
+            video.style.borderRadius = `${progress * (mobile.matches ? 40 : 100)}px`;
         };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
 
-    // ✅ Smooth animation for padding & border-radius
-    useEffect(() => {
-        let animationFrameId: number;
+        const schedule = () => {
+            if (visible && !frame) frame = requestAnimationFrame(update);
+        };
 
-        const animate = () => {
-            const effectiveScroll = Math.max(0, scrollRef.current - SCROLL_THRESHOLD);
-            const clampedScroll = Math.min(effectiveScroll, 150);
-
-            const maxPadding = isMobile ? 30 : 80;
-            const maxRadius = isMobile ? 40 : 100;
-
-            const targetPadding = (clampedScroll / 150) * maxPadding;
-            const targetRadius = (clampedScroll / 150) * maxRadius;
-
-            currentRef.current.padding = lerp(currentRef.current.padding, targetPadding, 0.1);
-            currentRef.current.borderRadius = lerp(currentRef.current.borderRadius, targetRadius, 0.1);
-
-            const video = videoRef.current;
-            if (video) {
-                video.style.padding = `${currentRef.current.padding}px`;
-                video.style.borderRadius = `${currentRef.current.borderRadius}px`;
+        const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible) {
+                schedule();
+            } else if (frame) {
+                cancelAnimationFrame(frame);
+                frame = 0;
             }
+        });
+        observer.observe(video);
+        window.addEventListener('scroll', schedule, { passive: true });
+        mobile.addEventListener('change', schedule);
+        reducedMotion.addEventListener('change', schedule);
 
-            animationFrameId = requestAnimationFrame(animate);
+        return () => {
+            observer.disconnect();
+            if (frame) cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', schedule);
+            mobile.removeEventListener('change', schedule);
+            reducedMotion.removeEventListener('change', schedule);
         };
-
-        animationFrameId = requestAnimationFrame(animate);
-        return () => cancelAnimationFrame(animationFrameId);
-    }, [isMobile]);
+    }, []);
 
     return (
         <div className="w-full h-full overflow-hidden relative cursor-pointer">
@@ -68,7 +57,7 @@ const InteractiveVideo: React.FC = () => {
                 playsInline
                 preload="auto"
                 loop
-                className={`w-full object-cover box-border ${isMobile ? 'aspect-[9/16]' : 'aspect-[16/9]'}`}
+                className="aspect-[9/16] w-full box-border object-cover md:aspect-video"
                 onClick={() => {
                     const video = videoRef.current;
                     if (video?.paused) video.play();
@@ -79,6 +68,4 @@ const InteractiveVideo: React.FC = () => {
             </video>
         </div>
     );
-};
-
-export default InteractiveVideo;
+}

@@ -1,9 +1,7 @@
 'use client';
 
-import { Editor, EditorState } from 'draft-js';
+import { Editor, EditorState, convertFromRaw } from 'draft-js';
 import { useState } from 'react';
-import { convertFromRaw } from 'draft-js';
-
 
 type Product = {
   id: number;
@@ -18,12 +16,14 @@ type Product = {
 type Props = {
   product: Product;
 };
+
 export default function MainDescription({ product }: Props) {
   const [maindescription, setMaindescription] = useState(() => {
     try {
-      const raw = typeof product.description === 'string'
-        ? JSON.parse(product.description)
-        : product.description;
+      const raw =
+        typeof product.description === 'string'
+          ? JSON.parse(product.description)
+          : product.description;
 
       const contentState = convertFromRaw(raw);
       return EditorState.createWithContent(contentState);
@@ -31,9 +31,20 @@ export default function MainDescription({ product }: Props) {
       return EditorState.createEmpty();
     }
   });
+
+  const hasText = maindescription.getCurrentContent().hasText();
+
+  if (!hasText) {
+    return null; // Hide the component if no content
+  }
+
   return (
     <div className="lg:col-span-2 rich-text text-sm text-[#6E6E73] bg-white p-10 rounded-xl shadow-xl">
-      <Editor editorState={maindescription} onChange={setMaindescription} readOnly={true} />
+      <Editor
+        editorState={maindescription}
+        onChange={setMaindescription}
+        readOnly={true}
+      />
     </div>
   );
 }

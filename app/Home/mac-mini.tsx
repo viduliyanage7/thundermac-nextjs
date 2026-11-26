@@ -6,7 +6,7 @@ import { RowDataPacket } from 'mysql2';
 import { ArrowLongRightIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import '../globals.css'; // Ensure global styles are imported
-import SubProductNavigator from './SubProductNavigator';
+import ProductNavigator from './ProductNavigator';
 type DataRow = {
     id: number;
     name: string;
@@ -16,6 +16,8 @@ type DataRow = {
     color_images: string | null;
     storage_variants: string | null;
     Memory_variants: string | null;
+    Connectivity_variants : string | null;
+    case_size_variants: string | null;
 } & RowDataPacket;
 
 export default async function HomeMacMini() {
@@ -68,13 +70,14 @@ GROUP_CONCAT(
             LEFT JOIN attributes a ON a.id = av.attribute_id
             LEFT JOIN productImages pi ON pi.av_id = av.id AND pi.product_id = p.id AND pi.\`primary\` = 1
         WHERE p.published = 1 AND sc.name = "mac-mini & mac-studio"
-        GROUP BY p.id, p.name, price, main_image, c.name;
+        GROUP BY p.id, p.name, price, main_image, c.name
+        ORDER BY p.sort_order;
         `
     );
 
     return (
         <div>
-            <SubProductNavigator products={rows} category={"Mac Mini & Mac Studio"} />
+            <ProductNavigator products={rows} category={"Mac Mini & Mac Studio"} />
             <div className="p-6 md:p-0 max-w-[2000px] mx-auto">
                 <div className='pl-6 md:pl-20 flex flex-col items-center'>
                     <Link href="/mac/mac-mini">

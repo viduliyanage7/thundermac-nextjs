@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { Bag } from '@phosphor-icons/react';
+import { useRouter } from "next/navigation";
 
 type VariantItem = {
     name: string;
@@ -19,13 +21,25 @@ type Props = {
     id: number;
     setMainImage: (image: string) => void;
     setImages: (mainImage: string, subImages: string) => void;
+    inventory: number;
+    pre_order: boolean;
 };
 
-export default function VariantSelector({ variantGroups, price: initialPrice, id, setImages }: Props) {
+export default function VariantSelector({ variantGroups, price: initialPrice, id, setImages, pre_order, inventory }: Props) {
     const [selectedVariants, setSelectedVariants] = useState<{ [key: string]: string }>({});
     const [price, setPrice] = useState<number | null>(initialPrice);
     // const [variantPrices, setVariantPrices] = useState<{ [key: string]: number }>({});
-
+    const [selectedVariantsString, setSelectedVariantsString] = useState("");
+    const [loading, setLoading] = useState(false);
+    const inStock = inventory > 0;
+    const btText = pre_order ? 'Pre Order' : 'Buy';
+    const router = useRouter();
+    useEffect(() => {
+        const str = Object.entries(selectedVariants)
+            .map(([attribute, variantName]) => `${attribute}: ${variantName}`)
+            .join(" - ");
+        setSelectedVariantsString(str);
+    }, [selectedVariants]);
     const handleGetImagesForColour = useCallback(async (selectedColor: string) => {
         try {
             const res = await fetch('/api/get-image', {
@@ -80,62 +94,66 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
         }
     }, [variantGroups, handleGetImagesForColour]);
 
-    // Fetch updated price when selection changes
+    const priceVariants = variantGroups
+        .filter(group => !group.variants.includes('#'))
+        .map(group => selectedVariants[group.attribute_name]);
+    const priceRequestBody = priceVariants.length > 0 && priceVariants.every(Boolean)
+        ? JSON.stringify({ productId: id, selectedVariants: priceVariants })
+        : null;
+
     useEffect(() => {
-        const nonColorAttributes = variantGroups
-            .filter(group => !group.variants.includes('#'))
-            .map(group => group.attribute_name);
+        if (!priceRequestBody) return;
 
-        const selectedVariantValues = nonColorAttributes
-            .map(attr => selectedVariants[attr])
-            .filter(Boolean);
-
-        if (selectedVariantValues.length !== nonColorAttributes.length) return;
-
+        const controller = new AbortController();
         fetch('/api/variant-price', {
             method: 'POST',
-            body: JSON.stringify({
-                productId: id,
-                selectedVariants: selectedVariantValues,
-            }),
+            body: priceRequestBody,
             headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
         })
             .then((res) => res.json())
             .then((data) => {
-                if (data?.regular_price) {
+                if (!controller.signal.aborted && data?.regular_price) {
                     setPrice(Number(data.regular_price));
                 }
             })
             .catch((error) => {
-                console.error('Error fetching variant price:', error);
+                if (!controller.signal.aborted) {
+                    console.error('Error fetching variant price:', error);
+                }
             });
-    }, [
-        ...variantGroups
-            .filter(group => !group.variants.includes('#'))
-            .map(group => selectedVariants[group.attribute_name] || ''),
-        id,
-    ]);
 
-    // ✅ Fetch all variant prices once
-    // useEffect(() => {
-    //     async function fetchAllVariantPrices() {
-    //         try {
-    //             const res = await fetch('/api/variant-prices', {
-    //                 method: 'POST',
-    //                 body: JSON.stringify({ productId: id }),
-    //                 headers: { 'Content-Type': 'application/json' },
-    //             });
-    //             const data = await res.json();
-    //             if (data && typeof data === 'object') {
-    //                 setVariantPrices(data);
-    //             }
-    //         } catch (error) {
-    //             console.error('Error fetching all variant prices:', error);
-    //         }
-    //     }
-    //     fetchAllVariantPrices();
-    // }, [id]);
+        return () => controller.abort();
+    }, [priceRequestBody]);
 
+    async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setLoading(true);
+
+        const formData = new FormData(event.currentTarget);
+
+        const res = await fetch("/api/checkout", {
+            method: "POST",
+            body: JSON.stringify({
+                name: formData.get("name"),
+                phone: formData.get("phone"),
+                email: formData.get("email"),
+                productId:id,
+                variants:selectedVariantsString,
+            }),
+            headers: { "Content-Type": "application/json" },
+        });
+
+        setLoading(false);
+
+        if (res.ok) {
+            router.push(`/`);
+        } else {
+            console.log(res)
+            alert("Something went wrong.");
+        }
+    }
+const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
     return (
         <>
             {/* <p className="text-xl font-semibold text-[#0071E3] mb-4 tracking-wider">
@@ -143,23 +161,27 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
                     ? `Rs ${Number(price).toLocaleString('en-US')}.00`
                     : 'Select a variant to see price'}
             </p> */}
-            <div className='flex flex-col pl-3 mt-4 font-semi-bold text-[#6E6E73] leading-[15px] mb-4'>
-                <p className='text-[15px] '>Original Price </p>
-                <p className="mt-2 text-[16px] lg:text-[22px] line-through decoration-[#8F0000]">
-                    {price !== null
-                        ? `Rs ${(Number(price) * 1.03).toLocaleString('en-US')}.00`
-                        : 'Select a variant to see price'}
-                </p>
+            {pre_order == false && (
+                <div>
+                    <div className='flex flex-col pl-3 mt-4 font-semi-bold text-[#6E6E73] leading-[15px] mb-4'>
+                        <p className='text-[15px] '>Original Price </p>
+                        <p className="mt-2 text-[16px] lg:text-[22px] line-through decoration-[#8F0000]">
+                            {price !== null
+                                ? `Rs ${fmt(Math.round((price * 1.03) / 1000) * 1000)}.00`
+                                : 'Select a variant to see price'}
+                        </p>
 
-            </div>
-            <div className='flex flex-col bg-[#EAF5FF] p-2 pl-3 text-[#0071E3] font-bold rounded-lg mb-4'>
-                <p className='text-[15px] '>Special Cash Offer</p>
-                <p className=" text-[16px] lg:text-[22px]">
-                    {price !== null
-                        ? `Rs ${Number(price).toLocaleString('en-US')}.00`
-                        : 'Select a variant to see price'}
-                </p>
-            </div>
+                    </div>
+                    <div className='flex flex-col bg-[#EAF5FF] p-2 pl-3 text-[#0071E3] font-bold rounded-lg mb-4'>
+                        <p className='text-[15px] '>Special Cash Offer</p>
+                        <p className=" text-[16px] lg:text-[22px]">
+                            {price !== null
+                                ? `Rs ${fmt(Number(price))}.00`
+                                : 'Select a variant to see price'}
+                        </p>
+                    </div>
+                </div>
+            )}
 
             <hr className="text-[#d6d6d6]" />
 
@@ -237,6 +259,73 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
                         </div>
                     );
                 })}
+            {pre_order == true && (
+                <div className='w-full mt-7'>
+                    <form onSubmit={handleSubmit} className="flex flex-col ">
+                        <p className="mb-5 font-medium text-[#6E6E73]">Name</p>
+                        <input
+                            name="name"
+                            className="border-[#e5e7eb] border-1 p-2 rounded-lg w-full h-[50px] mb-5"
+                            type="text"
+                            placeholder="Enter your name"
+                            required
+                        />
+                        <p className="mb-5 font-medium text-[#6E6E73]">Phone Number</p>
+                        <input
+                            name="phone"
+                            className="border-[#e5e7eb] border-1 p-2 rounded-lg mb-5 w-full h-[50px]"
+                            type="text"
+                            placeholder="Enter your phone number"
+                            required
+                        />
+                        <p className="mb-5 font-medium text-[#6E6E73]">Email</p>
+                        <input
+                            name="email"
+                            className="border-[#e5e7eb] border-1 p-2 rounded-lg w-full h-[50px]"
+                            type="email"
+                            placeholder="Enter your email"
+                            required
+                        />
+                        <hr className="text-[#d6d6d6] mt-10" />
+                        <div className="mt-12 flex items-center gap-4">
+                            <button disabled={true} className="p-2 border border-gray-300 rounded-lg flex items-center justify-center w-[60px] h-[47px]">
+                                <Bag size={24} />
+                            </button>
+                            <button
+                                type="submit"
+                                disabled={!inStock}
+                                className={`cursor-pointer w-full h-[47px] rounded-lg font-medium ${inStock
+                                    ? 'bg-[#0071E3] text-white'
+                                    : 'bg-[#010101] text-gray-100 cursor-not-allowed opacity-80'
+                                    }`}
+                            >
+                                {loading ? "Submitting..." : "Submit"}
+                            </button>
+
+                        </div>
+                    </form>
+                </div>
+            )}
+            {pre_order == false && (
+                <div>
+                    <hr className="text-[#d6d6d6] mt-10" />
+                    <div className="mt-12 flex items-center gap-4">
+                        <button disabled={true} className="p-2 border border-gray-300 rounded-lg flex items-center justify-center w-[60px] h-[47px]">
+                            <Bag size={24} />
+                        </button>
+                        <button
+                            disabled={!inStock}
+                            className={`cursor-pointer w-full h-[47px] rounded-lg font-medium ${inStock
+                                ? 'bg-[#0071E3] text-white'
+                                : 'bg-[#010101] text-gray-100 cursor-not-allowed opacity-80'
+                                }`}
+                        >
+                            {inStock ? btText : 'Out of Stock'}
+                        </button>
+
+                    </div>
+                </div>
+            )}
         </>
     );
 }

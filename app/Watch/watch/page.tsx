@@ -1,9 +1,13 @@
-export const dynamic = 'force-dynamic';
+import { storefrontMetadata } from '@/lib/seo';
 
-import ProductCard from '@/app/productCard';
+export const revalidate = 60;
+
+import ProductCards from '@/app/productCard';
 import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
 import Essentials from '../essentials';
+
+export const metadata = storefrontMetadata("/watch/watch");
 
 type DataRow = {
   id: number;
@@ -14,6 +18,7 @@ type DataRow = {
   color_images: string | null;
   storage_variants: string | null;
   Memory_variants: string | null;
+  case_size_variants: string | null;
 } & RowDataPacket;
 
 export default async function iPadPage() {
@@ -53,6 +58,15 @@ GROUP_CONCAT(
   ORDER BY av.variant_name
   SEPARATOR ','
 ) AS Memory_variants,
+
+GROUP_CONCAT(
+  DISTINCT CASE
+    WHEN a.name = 'Case Size' THEN av.variant_name
+    ELSE NULL
+  END
+  ORDER BY av.variant_name
+  SEPARATOR ','
+) AS case_size_variants,
     GROUP_CONCAT(DISTINCT av.color_code) AS colours,
     GROUP_CONCAT(DISTINCT CONCAT(av.color_code, ':', pi.img_name) SEPARATOR '|') AS color_images
 FROM products AS p
@@ -63,7 +77,8 @@ LEFT JOIN attribute_values av ON av.id = pv.variant_id
 LEFT JOIN attributes a ON a.id = av.attribute_id
 LEFT JOIN productImages pi ON pi.av_id = av.id AND pi.product_id = p.id AND pi.\`primary\` = 1
 WHERE p.published = 1 AND sc.name = "Watch"
-GROUP BY p.id, p.name, price, main_image, sc.name;
+GROUP BY p.id, p.name, price, main_image, sc.name
+ORDER BY p.sort_order;
   `);
 
   return (
@@ -74,9 +89,7 @@ GROUP BY p.id, p.name, price, main_image, sc.name;
         </div>
 
         <div className="pl-6 pr-6 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
-          {rows.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          <ProductCards products={rows} />
         </div>
 
       </div>

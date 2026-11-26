@@ -16,6 +16,8 @@ type DataRow = {
     color_images: string | null;
     storage_variants: string | null;
     Memory_variants: string | null;
+    Connectivity_variants : string | null;
+    case_size_variants: string | null;
 } & RowDataPacket;
 
 export default async function HomeWatch() {
@@ -38,14 +40,27 @@ export default async function HomeWatch() {
                 ORDER BY pi.av_id ASC
                 LIMIT 1
             ), 'default.jpg') AS main_image,
-            c.name AS category_name
+            c.name AS category_name,
+            GROUP_CONCAT(
+  DISTINCT CASE
+    WHEN a.name = 'Case Size' THEN av.variant_name
+    ELSE NULL
+  END
+  ORDER BY av.variant_name
+  SEPARATOR ','
+) AS case_size_variants
         FROM products AS p
             LEFT JOIN ProductSubCategories AS psc ON psc.product_id = p.id
             LEFT JOIN sub_category AS sc ON sc.id = psc.subcategory_id
             LEFT JOIN ProductCategories AS pc ON pc.product_id = p.id
             LEFT JOIN category AS c ON pc.category_id = c.id
+            LEFT JOIN product_variant pv ON pv.product_id = p.id
+            LEFT JOIN attribute_values av ON av.id = pv.variant_id
+            LEFT JOIN attributes a ON a.id = av.attribute_id
+            LEFT JOIN productImages pi ON pi.av_id = av.id AND pi.product_id = p.id AND pi.\`primary\` = 1
         WHERE p.published = 1 AND sc.name = "Apple Watch"
-        GROUP BY p.id, p.name, price, main_image, c.name;
+        GROUP BY p.id, p.name, price, main_image, c.name
+        ORDER BY p.sort_order;
         `
     );
 

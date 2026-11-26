@@ -15,10 +15,10 @@ interface SubmenuItem {
 
 
 const Items: SubmenuItem[] = [
-  { src: "/macbook_air.svg", label: "Mac Refurbished",   width: 72, height: 30, path: "mac-refurbished" },
-  { src: "/iPhone/iphone_16e.svg", label: "iPhone Refurbished", width: 45, height: 10, path: "iphone-refurbished" },
-  { src: "/iPad/ipad_air.svg", label: "iPad Refurbished", width: 30, height: 56, path: "ipad-refurbished" },
-  { src: "/Watch/watch-se.svg", label: "Watch Refurbished", width: 22, height: 56, path: "watch-refurbished" },
+  { src: "/macbook_air.svg", label: "Mac",   width: 72, height: 30, path: "mac-refurbished" },
+  { src: "/iphone_16_pro.svg", label: "iPhone", width: 35, height: 10, path: "iphone-refurbished" },
+  { src: "/iPad/ipad_air.svg", label: "iPad", width: 30, height: 56, path: "ipad-refurbished" },
+  { src: "/Watch/watch-se.svg", label: "Watch", width: 22, height: 56, path: "watch-refurbished" },
 ];
 
 
@@ -28,17 +28,17 @@ export default function TvSubmenu() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => setIsVisible(true), 200); // delay for effect
+    setTimeout(() => setIsVisible(true)); // delay for effect
   }, []);
 
 
   return (
     <div
-      className={`transition-all duration-700 ease-in-out transform ${isVisible ? 'translate-y-0 opacity-100' : '-translate-y-10 opacity-0'
+      className={`h-[140px] transition-all duration-300 ease-in-out transform ${isVisible ? 'translate-y-0 opacity-100' : '-translate-y-10 opacity-0'
         } absolute top-full left-0 right-0 md:z-50 bg-black py-4 text-white shadow-md`}
     >
       <div className="overflow-x-auto px-10">
-        <div className="flex gap-10 items-center justify-center w-max mx-auto">
+        <div className="flex gap-15 items-center justify-center w-max mx-auto">
           {Items.map((item, index) => {
             const href = `/pre-owned/${item.path}`;
             const hrefLower = href.toLowerCase();
@@ -49,7 +49,7 @@ export default function TvSubmenu() {
               <Link
                 className='transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-100 '
                 key={index} href={href} aria-current={isSelected ? 'page' : undefined} >
-                <div className="flex-shrink-0 text-center flex flex-col items-center" style={{ height: 100, justifyContent: 'flex-start' }}>
+                <div className="flex-shrink-0 text-center flex flex-col items-center" style={{ height: 120, justifyContent: 'flex-start' }}>
                   <div
                     style={{
                       height: 60,
@@ -62,7 +62,7 @@ export default function TvSubmenu() {
                   >
                     <Image src={item.src} alt={item.label} width={item.width} height={item.height} />
                   </div>
-                  <p className={`w-[80px] text-xs mt-2  ${isSelected ? 'text-blue-500' : 'text-white'}`}>{item.label}</p>
+                  <p className={`w-[90px] text-[14px] mt-2  ${isSelected ? 'text-blue-500' : 'text-white'}`}>{item.label}</p>
                 </div>
               </Link>
             );

@@ -2,7 +2,7 @@ import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import Image from "next/image";
 import Link from 'next/link';
 
-export default function Essentials() {
+export default function WatchEssentials() {
   return (
     <div className="px-6 md:px-20 max-w-[2000px] mx-auto mb-10">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-10">
@@ -34,14 +34,14 @@ export default function Essentials() {
           </p>
 
           <div className="flex items-center justify-center mt-6 md:mt-4 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="/Refurbished/iphone-refurbished">
+            <Link href="/pre-owned/iphone-refurbished">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
           </div>
 
           <Image
-            src="/Watch/watch-straps.webp"
+            src="https://thundermac.b-cdn.net/watch-straps.webp"
             alt="Apple Watch straps in multiple colors"
             width={760}
             height={430}
@@ -78,14 +78,14 @@ export default function Essentials() {
           </p>
 
           <div className="flex items-center justify-center mt-4 mb-8 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="/Accessories/iphone-accessories">
+            <Link href="/accessories/iphone-accessories">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
           </div>
 
           <Image
-            src="/Watch/watch-accessories.webp"
+            src="https://thundermac.b-cdn.net/watch-accessories.webp"
             alt="Premium Apple Watch accessories"
             width={760}
             height={430}

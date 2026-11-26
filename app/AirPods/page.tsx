@@ -1,11 +1,15 @@
+import { storefrontMetadata } from '@/lib/seo';
+
 // app/mac/page.tsx
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
-import ProductCard from '../productCard';
+import ProductCards from '../productCard';
 import VideoComponent from './videoComponent';
 import EssentialsWrapper from './EssentialsWrapper';
+
+export const metadata = storefrontMetadata("/airpods");
 
 
 type DataRow = {
@@ -17,6 +21,7 @@ type DataRow = {
     color_images: string | null;
     storage_variants: string | null;
     Memory_variants: string | null;
+    case_size_variants: string | null;
 } & RowDataPacket;
 
 export default async function MacPage() {
@@ -66,8 +71,9 @@ GROUP_CONCAT(
             LEFT JOIN attribute_values av ON av.id = pv.variant_id
             LEFT JOIN attributes a ON a.id = av.attribute_id
             LEFT JOIN productImages pi ON pi.av_id = av.id AND pi.product_id = p.id AND pi.\`primary\` = 1
-        WHERE p.published = 1 AND c.name = "Airpods"
-        GROUP BY p.id, p.name, price, main_image, c.name;
+        WHERE p.published = 1 AND c.name = "airpods"
+        GROUP BY p.id, p.name, price, main_image, c.name
+        ORDER BY p.sort_order;
         `
     );
 
@@ -85,9 +91,7 @@ GROUP_CONCAT(
             <VideoComponent />
 
             <div className="mt-10 pl-4 pr-4 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
-                {rows.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                ))}
+                <ProductCards products={rows} />
             </div>
             <EssentialsWrapper />
         </div>

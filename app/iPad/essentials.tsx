@@ -8,7 +8,7 @@ export default function Essentials() {
       {/* Header row */}
       <div className="flex flex-col md:flex-row justify-between mt-20">
         <p className="text-[30px] md:text-[37px] font-bold mb-4 md:mb-0">iPad essentials.</p>
-        <Link href="/Watch/accessories">
+        <Link href="/watch/accessories">
           <div className="flex items-center">
             <p className="text-[#0066CC] text-[18px]">iPad accessories</p>
             <ChevronRightIcon className="w-5 h-5 ml-3 text-[#0066CC]" />
@@ -45,7 +45,7 @@ export default function Essentials() {
           </p>
 
           <div className="flex items-center justify-center mt-6 md:mt-4 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="/Refurbished/iphone-refurbished">
+            <Link href="/pre-owned/iphone-refurbished">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
@@ -88,7 +88,7 @@ export default function Essentials() {
           </p>
 
           <div className="flex items-center justify-center mt-4 mb-8 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="/Accessories/iphone-accessories">
+            <Link href="/accessories/iphone-accessories">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />

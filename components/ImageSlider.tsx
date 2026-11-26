@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 type ImageItem = {
   src: string;
@@ -16,45 +16,42 @@ interface ImageSliderProps {
 
 const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
   const sliderRef = useRef<HTMLDivElement | null>(null);
-  const scrollInterval = useRef<NodeJS.Timeout | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const imageSet = [...images, ...images]; // Duplicate for infinite loop
 
-  const startScrolling = () => {
+  useEffect(() => {
     const slider = sliderRef.current;
     if (!slider) return;
 
-    scrollInterval.current = setInterval(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    });
+    observer.observe(slider);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const slider = sliderRef.current;
+    if (!slider || !isVisible || isHovered) return;
+
+    const timer = window.setInterval(() => {
       slider.scrollLeft += 1;
 
       if (slider.scrollLeft >= slider.scrollWidth / 2) {
         slider.scrollLeft = 0;
       }
-    }, 20); // adjust speed if needed
-  };
-
-  const stopScrolling = () => {
-    if (scrollInterval.current) {
-      clearInterval(scrollInterval.current);
-      scrollInterval.current = null;
-    }
-  };
-
-  // Start scrolling on mount
-  useEffect(() => {
-    startScrolling();
-
-    return () => {
-      stopScrolling();
-    };
-  }, []);
+    }, 20);
+    return () => window.clearInterval(timer);
+  }, [isVisible, isHovered]);
 
   return (
     <div
       ref={sliderRef}
       className="scrollbar-hide flex overflow-x-scroll scroll-smooth p-4 space-x-4 mt-10"
-      onMouseEnter={stopScrolling}
-      onMouseLeave={startScrolling}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       {imageSet.map((image, idx) => (
         <div

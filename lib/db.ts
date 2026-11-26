@@ -3,7 +3,6 @@ import mysql from 'mysql2/promise';
 
 declare global {
   // Avoid "Cannot redeclare block-scoped variable" in dev
-  // eslint-disable-next-line no-var
   var _pool: mysql.Pool | undefined;
 }
 

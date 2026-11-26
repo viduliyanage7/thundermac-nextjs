@@ -1,9 +1,13 @@
+import { storefrontMetadata } from '@/lib/seo';
+
 // app/mac/page.tsx
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
-import ProductCard from '../productCard';
+import ProductCards from '../productCard';
+
+export const metadata = storefrontMetadata("/pre-owned");
 
 
 type DataRow = {
@@ -15,6 +19,7 @@ type DataRow = {
     color_images: string | null;
     storage_variants: string | null;
     Memory_variants: string | null;
+    case_size_variants: string | null;
 } & RowDataPacket;
 
 export default async function MacPage() {
@@ -64,16 +69,16 @@ GROUP_CONCAT(
             LEFT JOIN attribute_values av ON av.id = pv.variant_id
             LEFT JOIN attributes a ON a.id = av.attribute_id
             LEFT JOIN productImages pi ON pi.av_id = av.id AND pi.product_id = p.id AND pi.\`primary\` = 1
-        WHERE p.published = 1 AND c.name = "Refurbished"
-        GROUP BY p.id, p.name, price, main_image, c.name;
+        WHERE p.published = 1 AND c.name = "pre-owned"
+        GROUP BY p.id, p.name, price, main_image, c.name
+        ORDER BY p.sort_order;
         `
     );
 
     return (
         <div className="md:p-0 max-w-[2000px] mx-auto mt-[200px] md:mt-[0px]">
             <div className="w-full mx-auto px-6 md:px-10 flex flex-col  md:flex-row justify-between items-left gap-1 mb-0 pb-7 lg:pt-20">
-
-                <p className="text-[30px] lg:text-[57px]  font-bold text-left">Refurbished</p>
+                <p className="text-[30px] lg:text-[57px]  font-bold text-left">Pre Owned</p>
                 {/* <p className="text-[22px] font-bold leading-7 lg:text-right mt-10">
                     The ultimate device<br/>
                     for a healthy life.
@@ -82,10 +87,8 @@ GROUP_CONCAT(
 
 
 
-            <div className="pl-6 pr-6 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
-                {rows.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                ))}
+            <div className="mt-10 pl-4 pr-4 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
+                <ProductCards products={rows} />
             </div>
         </div>
     );

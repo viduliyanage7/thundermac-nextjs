@@ -3,7 +3,6 @@
 import { useState, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import VariantSelector from './VariantSelector';
-import BuyButton from './BuyButton';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import {
@@ -23,6 +22,7 @@ type Product = {
   main_image: string;
   sub_images?: string;
   price: number;
+  pre_order: boolean;
 };
 
 type VariantGroup = {
@@ -38,7 +38,6 @@ type Props = {
 
 export default function ProductDetails({ product, variantGroups }: Props) {
   const [mainImage, setMainImageState] = useState<string>(product.main_image);
-
   const [shortdescription, setShortdescription] = useState(() => {
     try {
       const raw = typeof product.short_description === 'string'
@@ -185,13 +184,13 @@ export default function ProductDetails({ product, variantGroups }: Props) {
           variantGroups={variantGroups}
           price={product.price}
           id={product.id}
+          pre_order={product.pre_order}
+          inventory={product.inventory} 
         />
-        <div className="mt-6">
-          <BuyButton inventory_status={product.inventory} />
-        </div>
         <div className="rich-text text-sm text-[#6E6E73] mt-10">
           <Editor editorState={shortdescription} onChange={setShortdescription} readOnly={true} />
         </div>
+
 
       </div>
 

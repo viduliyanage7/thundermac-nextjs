@@ -9,43 +9,43 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white">
 
-<section className="bg-blue-600 flex justify-center py-12 px-6 text-white">
-  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl w-full">
-    
-    <div className="flex flex-col items-center md:items-start text-center md:text-left p-4 rounded-lg hover:bg-blue-700 transition-colors">
-      <FaHeadset className="text-4xl mb-3" />
-      <h3 className="font-semibold text-xl mb-2">24/7 Service</h3>
-      <p className="text-sm leading-relaxed max-w-[200px]">
-        Tech Perfection, Expert Guidance, and Friendly Assistance.
-      </p>
-    </div>
+      <section className="bg-blue-600 flex justify-center py-12 px-6 text-white">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl w-full">
 
-    <div className="flex flex-col items-center md:items-start text-center md:text-left p-4 rounded-lg hover:bg-blue-700 transition-colors">
-      <FaCreditCard className="text-4xl mb-3" />
-      <h3 className="font-semibold text-xl mb-2">Secure Payments</h3>
-      <p className="text-sm leading-relaxed max-w-[200px]">
-        Seamless and secure digital transactions for peace of mind.
-      </p>
-    </div>
+          <div className="flex flex-col items-center md:items-start text-center md:text-left p-4 rounded-lg hover:bg-blue-700 transition-colors">
+            <FaHeadset className="text-4xl mb-3" />
+            <h3 className="font-semibold text-xl mb-2">24/7 Service</h3>
+            <p className="text-sm leading-relaxed max-w-[200px]">
+              Tech Perfection, Expert Guidance, and Friendly Assistance.
+            </p>
+          </div>
 
-    <div className="flex flex-col items-center md:items-start text-center md:text-left p-4 rounded-lg hover:bg-blue-700 transition-colors">
-      <FaMoneyBillWave className="text-4xl mb-3" />
-      <h3 className="font-semibold text-xl mb-2">Installment Plans</h3>
-      <p className="text-sm leading-relaxed max-w-[200px]">
-        Convenient and affordable installment solutions tailored for you.
-      </p>
-    </div>
+          <div className="flex flex-col items-center md:items-start text-center md:text-left p-4 rounded-lg hover:bg-blue-700 transition-colors">
+            <FaCreditCard className="text-4xl mb-3" />
+            <h3 className="font-semibold text-xl mb-2">Secure Payments</h3>
+            <p className="text-sm leading-relaxed max-w-[200px]">
+              Seamless and secure digital transactions for peace of mind.
+            </p>
+          </div>
 
-    <div className="flex flex-col items-center md:items-start text-center md:text-left p-4 rounded-lg hover:bg-blue-700 transition-colors">
-      <FaTruck className="text-4xl mb-3" />
-      <h3 className="font-semibold text-xl mb-2">Islandwide Delivery</h3>
-      <p className="text-sm leading-relaxed max-w-[200px]">
-        Fast and reliable delivery services covering the entire island.
-      </p>
-    </div>
-    
-  </div>
-</section>
+          <div className="flex flex-col items-center md:items-start text-center md:text-left p-4 rounded-lg hover:bg-blue-700 transition-colors">
+            <FaMoneyBillWave className="text-4xl mb-3" />
+            <h3 className="font-semibold text-xl mb-2">Installment Plans</h3>
+            <p className="text-sm leading-relaxed max-w-[200px]">
+              Convenient and affordable installment solutions tailored for you.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-center md:items-start text-center md:text-left p-4 rounded-lg hover:bg-blue-700 transition-colors">
+            <FaTruck className="text-4xl mb-3" />
+            <h3 className="font-semibold text-xl mb-2">Islandwide Delivery</h3>
+            <p className="text-sm leading-relaxed max-w-[200px]">
+              Fast and reliable delivery services covering the entire island.
+            </p>
+          </div>
+
+        </div>
+      </section>
 
 
       {/* Main Footer Section */}
@@ -57,7 +57,6 @@ export default function Footer() {
             alt="ThunderMac Logo"
             width={140}
             height={45}
-            priority
             className="object-contain h-9 w-auto"
           />
           <p className="text-gray-300 mt-6 leading-relaxed text-sm md:text-base max-w-lg">
@@ -97,6 +96,16 @@ export default function Footer() {
             <li>
               <Link href="/Accessories" className="hover:text-white transition">
                 Accessories
+              </Link>
+            </li>
+            <li>
+              <Link href="/iphone" className="hover:text-white transition">
+                iPhone Price in Sri Lanka
+              </Link>
+            </li>
+            <li>
+              <Link href="/mac" className="hover:text-white transition">
+                MacBook Price in Sri Lanka
               </Link>
             </li>
           </ul>

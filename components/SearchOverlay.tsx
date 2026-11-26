@@ -21,9 +21,11 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     return () => window.removeEventListener('keydown', handleEsc);
   }, [onClose]);
 
+
   const handleSearch = () => {
     if (!query.trim()) return;
-    router.push(`/search-result?name=${encodeURIComponent(query)}`);
+    // use ?q= instead of a path segment
+    router.push(`/search-result?q=${encodeURIComponent(query.trim())}`);
     onClose();
   };
 
@@ -45,6 +47,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
       </div>
 
       <div className="flex flex-col items-center justify-start pt-24 text-center px-4">
+
         <input
           type="text"
           placeholder="Search thundermac.com"

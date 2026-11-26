@@ -34,14 +34,14 @@ export default function MacEssentials() {
           </p>
 
           <div className="flex items-center justify-center mt-6 md:mt-4 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="/Refurbished/mac-refurbished">
+            <Link href="/pre-owned/mac-refurbished">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
           </div>
 
           <Image
-            src="/Mac/mac-banner.webp"
+            src="https://thundermac.b-cdn.net/mac-banner.webp"
             alt="Pre-owned Mac computers"
             width={760}
             height={430}
@@ -78,14 +78,14 @@ export default function MacEssentials() {
           </p>
 
           <div className="flex items-center justify-center mt-4 mb-8 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="/Accessories/mac-accessories">
+            <Link href="/accessories/mac-accessories">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
           </div>
 
           <Image
-            src="/Mac/mac_accessories.webp"     // ← rename file if needed
+            src="https://thundermac.b-cdn.net/mac_accessories.webp"     // ← rename file if needed
             alt="Collection of premium Mac accessories"
             width={760}
             height={430}

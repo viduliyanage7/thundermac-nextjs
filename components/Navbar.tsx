@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import {
   ShoppingBagIcon,
@@ -13,6 +12,8 @@ import '../app/globals.css';
 import SearchOverlay from './SearchOverlay';
 import { usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
+
 
 const MacSubmenu = dynamic(() => import('./menus/MacSubmenu'), { ssr: false });
 const IphoneSubmenu = dynamic(() => import('./menus/iPhoneSubmenu'), { ssr: false });
@@ -45,19 +46,19 @@ export default function Navbar() {
   }, [pathname]);
 
   const menuLinks: Record<
-    'Home' | 'iPhone' | 'Mac' | 'iPad' | 'Watch' | 'AirPods' | 'TV & Home' | 'Accessories' | 'pre-owned' | 'Services',
+    'Home' | 'iPhone' | 'Mac' | 'iPad' | 'Watch' | 'AirPods' | 'TV & Home' | 'Accessories' | 'Pre-Owned' | 'Services',
     string
   > = {
     Home: '/',
-    iPhone: '/iPhone',
-    Mac: '/Mac',
-    iPad: '/iPad',
-    Watch: '/Watch',
-    AirPods: '/AirPods',
-    'TV & Home': '/TV-Home',
-    Accessories: '/Accessories',
-    'pre-owned': '/pre-owned',
-    Services: '/Services',
+    iPhone: '/iphone',
+    Mac: '/mac',
+    iPad: '/ipad',
+    Watch: '/watch',
+    AirPods: '/airpods',
+    'TV & Home': '/tv-home',
+    Accessories: '/accessories',
+    'Pre-Owned': '/pre-owned',
+    Services: '/services',
   };
 
   return (
@@ -75,10 +76,11 @@ export default function Navbar() {
                 className="object-contain h-10 w-auto"
               />
             </Link>
+
           </div>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex flex-1 justify-center gap-6 text-sm font-medium">
+          <div className="hidden md:flex flex-1 justify-center gap-6 text-[16px] font-medium">
             {Object.entries(menuLinks).map(([label, href]) => {
               const isActive = pathname === href || pathname.startsWith(href + '/');
 
@@ -146,13 +148,13 @@ export default function Navbar() {
 
       {/* Route-based submenus */}
       <div className="absolute left-0 right-0 z-30 top-[56px] md:hidden">
-        {pathname.startsWith('/Mac') && <MacSubmenu />}
-        {pathname.startsWith('/iPhone') && <IphoneSubmenu />}
-        {pathname.startsWith('/iPad') && <IpadSubmenu />}
-        {pathname.startsWith('/Watch') && <WatchSubmenu />}
-        {pathname.startsWith('/AirPods') && <AirPodsSubmenu />}
-        {pathname.startsWith('/TV-Home') && <TVSubmenu />}
-        {pathname.startsWith('/Accessories') && <AccessoriesSubmenu />}
+        {pathname.startsWith('/mac') && <MacSubmenu />}
+        {pathname.startsWith('/iphone') && <IphoneSubmenu />}
+        {pathname.startsWith('/ipad') && <IpadSubmenu />}
+        {pathname.startsWith('/watch') && <WatchSubmenu />}
+        {pathname.startsWith('/airpods') && <AirPodsSubmenu />}
+        {pathname.startsWith('/tv-home') && <TVSubmenu />}
+        {pathname.startsWith('/accessories') && <AccessoriesSubmenu />}
         {pathname.startsWith('/pre-owned') && <RefurbishedSubmenu />}
       </div>
 
@@ -162,37 +164,37 @@ export default function Navbar() {
         className="fixed left-0 right-0 z-30 top-[56px] pointer-events-none"
         onMouseLeave={cancelHover}
       >
-        {hoveredMenu === '/Mac' && (
+        {hoveredMenu === '/mac' && (
           <div className="pointer-events-auto">
             <MacSubmenu />
           </div>
         )}
-        {hoveredMenu === '/iPhone' && (
+        {hoveredMenu === '/iphone' && (
           <div className="pointer-events-auto">
             <IphoneSubmenu />
           </div>
         )}
-        {hoveredMenu === '/iPad' && (
+        {hoveredMenu === '/ipad' && (
           <div className="pointer-events-auto">
             <IpadSubmenu />
           </div>
         )}
-        {hoveredMenu === '/Watch' && (
+        {hoveredMenu === '/watch' && (
           <div className="pointer-events-auto">
             <WatchSubmenu />
           </div>
         )}
-        {hoveredMenu === '/AirPods' && (
+        {hoveredMenu === '/airpods' && (
           <div className="pointer-events-auto">
             <AirPodsSubmenu />
           </div>
         )}
-        {hoveredMenu === '/TV-Home' && (
+        {hoveredMenu === '/tv-home' && (
           <div className="pointer-events-auto">
             <TVSubmenu />
           </div>
         )}
-        {hoveredMenu === '/Accessories' && (
+        {hoveredMenu === '/accessories' && (
           <div className="pointer-events-auto">
             <AccessoriesSubmenu />
           </div>

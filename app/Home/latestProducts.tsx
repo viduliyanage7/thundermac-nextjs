@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 export type DataRow = {
@@ -11,6 +10,7 @@ export type DataRow = {
   Description: string;
   AI: string;             // 'True' | 'False'
   ShortDescription?: string;
+  Link: string;
 };
 
 interface LatestProductsProps {
@@ -32,9 +32,9 @@ export default function LatestProducts({ details }: LatestProductsProps) {
 
       // Dynamic card width
       if (w < 640) setCardWidth('330px');        // Mobile
-      else if (w < 1024) setCardWidth('300px');  // Tablet
-      else if (w < 2000) setCardWidth('350px');  // Desktop
-      else setCardWidth('450px');                // Ultra-wide
+      else if (w < 1024) setCardWidth('400px');  // Tablet
+      else if (w < 2000) setCardWidth('400px');  // Desktop
+      else setCardWidth('550px');                // Ultra-wide
     };
 
     update();
@@ -47,8 +47,8 @@ export default function LatestProducts({ details }: LatestProductsProps) {
       <div className="overflow-x-auto scrollbar-hide">
         <div className="flex space-x-4 snap-x snap-mandatory" style={{ paddingLeft }}>
           {details.map((item) => (
-            <Link href={`/product/${item.id}`} key={item.id}>
               <div
+              key={item.id}
                 className="group snap-start relative flex-shrink-0 h-[550px] rounded-2xl shadow transition
                            overflow-hidden bg-cover bg-center
                            transform-gpu will-change-transform
@@ -95,7 +95,6 @@ export default function LatestProducts({ details }: LatestProductsProps) {
                   <p className="text-sm font-extralight mt-1">{item.Description}</p>
                 </div>
               </div>
-            </Link>
           ))}
 
           {/* Right-side padding spacer */}

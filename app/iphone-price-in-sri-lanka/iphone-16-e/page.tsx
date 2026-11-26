@@ -1,0 +1,44 @@
+export const revalidate = 60;
+
+import pool from '@/lib/db';
+import { RowDataPacket } from 'mysql2';
+import Essentials from '../essentials';
+import ProductCards from '@/app/productCard';
+
+type DataRow = {
+  id: number;
+  name: string;
+  price: number | null;
+  main_image: string;
+  colours: string | null;
+  color_images: string | null;
+  storage_variants: string | null;
+  Memory_variants: string | null;
+    case_size_variants: string | null;
+} & RowDataPacket;
+
+export default async function iPadPage() {
+    const [rows] = await pool.query<DataRow[]>(`
+         SELECT 
+            p.id
+           FROM products AS p
+           LEFT JOIN ProductSubCategories AS psc ON psc.product_id = p.id
+           LEFT JOIN sub_category AS sc ON psc.subcategory_id = sc.id
+           WHERE p.published = 1 AND sc.name = "iPhone 16e"
+           GROUP BY p.id, sc.name
+           ORDER BY p.sort_order;
+  `);
+
+    return (
+        <div className="md:p-0 max-w-[2000px] mx-auto mt-[220px] md:mt-[0px]">
+            <div className="max-w-[1400px] w-full mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-4 mb-0 pb-7 lg:pt-20 items-center">
+                <p className="md:text-[57px] font-bold text-left text-[37px]">iPhone 16e</p>
+            </div>
+
+            <div className="pl-4 pr-4 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
+                <ProductCards products={rows} />
+            </div>
+            <Essentials />
+        </div>
+    );
+}

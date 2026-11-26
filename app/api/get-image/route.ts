@@ -9,7 +9,6 @@ interface VariantImageResult {
 
 export async function POST(req: NextRequest) {
   const { productId, selectedColor } = await req.json();
-
   if (!productId || !selectedColor) {
     return NextResponse.json({ error: 'Missing productId or selectedColor' }, { status: 400 });
   }
@@ -17,16 +16,15 @@ export async function POST(req: NextRequest) {
   const query = `
 SELECT
   (
-    SELECT pi1.img_name
-    FROM productImages pi1
-    JOIN attribute_values av1 ON av1.id = pi1.av_id
-    WHERE pi1.product_id = ?
-      AND av1.variant_name = ?
-      AND pi1.primary = 1
+    SELECT pi.img_name
+    FROM productImages pi
+    JOIN attribute_values av ON av.id = pi.av_id
+    WHERE pi.product_id = ?
+      AND av.variant_name = ?
+      AND pi.primary = 1
     LIMIT 1
   ) AS mainImage,
-
-  (
+   (
     SELECT GROUP_CONCAT(pi2.img_name)
     FROM productImages pi2
     JOIN attribute_values av2 ON av2.id = pi2.av_id

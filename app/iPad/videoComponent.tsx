@@ -1,130 +1,110 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import { useEffect, useRef } from 'react';
+import { useMobileViewport, useVideoSource } from "@/components/Hero/useVideoSource";
 
-const lerp = (start: number, end: number, t: number) => start + (end - start) * t;
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-const InteractiveVideo: React.FC = () => {
+export default function InteractiveVideo() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const videoRef = useRef<HTMLVideoElement>(null);
-    const scrollRef = useRef(0);
-    const currentRef = useRef({ padding: 0, borderRadius: 0 });
+    const frameRef = useRef<HTMLDivElement>(null);
 
-    const [videoSrc, setVideoSrc] = useState('/iPad/iPad_trailer_large.mp4');
-    const [imgSrc, setImgSrc] = useState('/iPad/iPad_hero_large.jpg');
-    const [videoLoaded, setVideoLoaded] = useState(false);
+    const scrollYRef = useRef(0);
+    const animRAF = useRef<number | null>(null);
+    const scheduled = useRef(false);
 
-    const SCROLL_THRESHOLD = 220;
+    const videoRef = useRef<HTMLVideoElement | null>(null);
+    const isMobile = useMobileViewport();
+    const source = isMobile
+        ? "https://vz-df10def1-2f0.b-cdn.net/6a8e0857-3e93-4b0c-b68e-5db009745efc/playlist.m3u8"
+        : "https://vz-df10def1-2f0.b-cdn.net/cb65786e-5fcd-459b-94ce-81b9108f941a/playlist.m3u8";
+    useVideoSource(videoRef, isMobile === null ? null : source);
 
-    // Set video source and detect screen size
+    // ---- Scroll-driven animation without perpetual loop ----
     useEffect(() => {
-        const handleResize = () => {
-            const isMobileView = window.innerWidth < 768;
-            setVideoSrc(
-                isMobileView
-                    ? '/iPad/iPad_trailer_small.mp4'
-                    : '/iPad/iPad_trailer_large.mp4'
-            );
-            setImgSrc(
-                isMobileView
-                    ? '/iPad/iPad_hero_small.jpg'
-                    : '/iPad/iPad_hero_large.jpg'
-            );
+        const onScroll = () => {
+            scrollYRef.current = window.scrollY;
+            if (!scheduled.current) {
+                scheduled.current = true;
+                animRAF.current = requestAnimationFrame(runAnimationStep);
+            }
         };
 
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+        const runAnimationStep = () => {
+            scheduled.current = false;
 
-    useEffect(() => {
-        const handleScroll = () => {
-            scrollRef.current = window.scrollY;
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+            const SCROLL_THRESHOLD = 220;
+            const MAX_RANGE = 150;
 
-    useEffect(() => {
-        let animationFrame: number;
+            const effective = Math.max(0, scrollYRef.current - SCROLL_THRESHOLD);
+            const clamped = Math.min(effective, MAX_RANGE);
 
-        const animate = () => {
-            const effectiveScroll = Math.max(0, scrollRef.current - SCROLL_THRESHOLD);
-            const clampedScroll = Math.min(effectiveScroll, 150);
+            const isMobile = window.innerWidth < 768;
+            const maxRadius = isMobile ? 20 : 20;
+            const maxScaleInset = isMobile ? 0.06 : 0.11; // visual “padding” via scale
 
-            const screenWidth = window.innerWidth;
-            const maxPadding = screenWidth < 768 ? 30 : 80;
-            const maxRadius = screenWidth < 768 ? 20 : 20;
+            const t = clamped / MAX_RANGE;
 
-            const targetPadding = (clampedScroll / 150) * maxPadding;
-            const targetRadius = (clampedScroll / 150) * maxRadius;
+            const targetRadius = maxRadius * t;
+            const targetScale = 1 - maxScaleInset * t;
 
-            currentRef.current.padding = lerp(currentRef.current.padding, targetPadding, 0.1);
-            currentRef.current.borderRadius = lerp(currentRef.current.borderRadius, targetRadius, 0.1);
-
-            const container = containerRef.current;
+            const frame = frameRef.current;
             const video = videoRef.current;
 
-            if (container) {
-                container.style.padding = `${currentRef.current.padding}px`;
-                container.style.borderRadius = `${currentRef.current.borderRadius}px`;
+            if (frame) {
+                const prevScale = parseFloat(frame.dataset.scale || '1');
+                const nextScale = lerp(prevScale, targetScale, 0.12);
+                frame.style.transform = `scale(${nextScale})`;
+                frame.dataset.scale = String(nextScale);
             }
             if (video) {
-                video.style.borderRadius = `${currentRef.current.borderRadius}px`;
+                const prevR = parseFloat(video.dataset.r || '0');
+                const nextR = lerp(prevR, targetRadius, 0.12);
+                video.style.borderRadius = `${nextR}px`;
+                video.dataset.r = String(nextR);
             }
 
-            animationFrame = requestAnimationFrame(animate);
+            // stop requesting frames unless another scroll arrives
+            animRAF.current = null;
         };
 
-        animate();
-        return () => cancelAnimationFrame(animationFrame);
+        // passive listener to avoid blocking scrolling
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            if (animRAF.current) cancelAnimationFrame(animRAF.current);
+        };
     }, []);
 
     return (
         <div
             ref={containerRef}
-            className="w-full h-full overflow-hidden relative cursor-pointer"
+            className="w-full h-auto overflow-hidden relative"
             style={{ boxSizing: 'border-box' }}
         >
-            {/* Placeholder Image based on screen size */}
-            {!videoLoaded && (
-                <div className="relative w-full h-[700px]">
-                    <Image
-                        src={imgSrc}
-                        alt="Mac Banner"
-                        fill
-                        priority
-                        sizes="100vw"
-                        style={{
-                            borderRadius: `${currentRef.current.borderRadius}px`,
-                            objectFit: 'cover'
-                        }}
-                    />
+            {/* frame wrapper for scale transform (no layout thrash) */}
+            <div
+                ref={frameRef}
+                className="relative z-20"
+                style={{ transformOrigin: 'center', willChange: 'transform' }}
+            >
+                <div className="relative w-full h-screen overflow-hidden">
+                <video
+                    ref={videoRef}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    autoPlay
+                    muted
+                    playsInline
+                    loop
+                    poster={
+                        isMobile
+                            ? "https://vz-df10def1-2f0.b-cdn.net/6a8e0857-3e93-4b0c-b68e-5db009745efc/thumbnail.jpg"
+                            : "https://vz-df10def1-2f0.b-cdn.net/cb65786e-5fcd-459b-94ce-81b9108f941a/thumbnail.jpg"
+                    }
+                />
                 </div>
-            )}
-
-            <video
-                ref={videoRef}
-                muted
-                autoPlay
-                playsInline
-                preload="auto"
-                loop
-                src={videoSrc}
-                onLoadedData={() => setVideoLoaded(true)}
-                className="w-full h-full object-cover relative z-20"
-                style={{
-                    borderRadius: `${currentRef.current.borderRadius}px`,
-                }}
-                onClick={() => {
-                    const video = videoRef.current;
-                    if (video?.paused) video.play();
-                    else video?.pause();
-                }}
-            />
+            </div>
         </div>
     );
-};
+}
 
-export default InteractiveVideo;
