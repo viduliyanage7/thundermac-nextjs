@@ -23,6 +23,7 @@ type Props = {
     setImages: (mainImage: string, subImages: string) => void;
     inventory: number;
     pre_order: boolean;
+    productName: string;
 };
 
 export default function VariantSelector({ variantGroups, price: initialPrice, id, setImages, pre_order, inventory }: Props) {

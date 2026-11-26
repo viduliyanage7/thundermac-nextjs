@@ -186,6 +186,7 @@ export default function ProductDetails({ product, variantGroups }: Props) {
           id={product.id}
           pre_order={product.pre_order}
           inventory={product.inventory} 
+          productName={product.name}
         />
         <div className="rich-text text-sm text-[#6E6E73] mt-10">
           <Editor editorState={shortdescription} onChange={setShortdescription} readOnly={true} />
