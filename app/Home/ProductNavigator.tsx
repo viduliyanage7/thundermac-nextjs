@@ -37,7 +37,7 @@ export default async function ProductNavigator({
             {cards.map(({ product, options }) => (
               <div
                 key={product.id}
-                className="mb-3 h-full snap-start flex-shrink-0 bg-white rounded-3xl shadow-md flex flex-col justify-between"
+                className="mb-3 snap-start flex-shrink-0 flex"
                 style={{ width: '310px' }} // keep whatever width logic you prefer
               >
                 <ProductCard

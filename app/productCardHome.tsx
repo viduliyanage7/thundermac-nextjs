@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import type { getHomeCardOptions, HomeCardProduct } from './home/card-options';
+import type { getHomeCardOptions, HomeCardProduct } from './Home/card-options';
 
 function ProductCard({ product, options, defaultPrice }: {
   product: HomeCardProduct;
@@ -80,10 +80,10 @@ function ProductCard({ product, options, defaultPrice }: {
   }, [request, product.price]);
 
   return (
-    <Link href={`/product/${product.id}`} key={product.id} className="group block">
-      <div className="relative bg-white rounded-3xl p-4 pb-6 w-full cursor-pointer shadow motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-[1.015] overflow-hidden">
+    <Link href={`/product/${product.id}`} key={product.id} className="group flex w-full flex-col">
+      <div className="relative bg-white rounded-3xl p-4 pb-6 w-full flex-1 cursor-pointer shadow transition transform-gpu will-change-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] hover:scale-[1.015] overflow-hidden flex flex-col justify-between">
         {/* product image */}
-        <div className="flex flex-col items-center justify-between h-full">
+        <div className="flex flex-col items-center justify-between flex-1">
           <Image
             src={`https://web.thundermac.com/img/${imageToShow}`}
             alt="product_img"
@@ -121,7 +121,7 @@ function ProductCard({ product, options, defaultPrice }: {
             </div>
 
             {/* Variant selectors */}
-            <div className="w-full mt-4 space-y-4">
+            <div className="w-full mt-auto space-y-4">
               {/* Colors */}
               {colors.length > 1 && (
                 <div>
