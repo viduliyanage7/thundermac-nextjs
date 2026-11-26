@@ -10,15 +10,15 @@ export type DataRow = {
   Text:string;
   Description:string;
   AI:string;
-  ShortDescription:string;
+  ShortDescription?:string;
   Link:string;
 };
 
-interface LatestProductDetails{
+interface LatestProductsProps {
   details: DataRow[];
 }
 
-export default function LatestProductDetails({details}: LatestProductDetails){
+export default function LatestProducts({details}: LatestProductsProps ){
   const [paddingLeft, setPaddingLeft] = useState<string>('1.25rem');
   const [cardWidth, setCardWidth] = useState<string>('280px');
 
