@@ -79,22 +79,22 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/iPhone" className="hover:text-white transition">
+              <Link href="/iphone" className="hover:text-white transition">
                 iPhone
               </Link>
             </li>
             <li>
-              <Link href="/iPad" className="hover:text-white transition">
+              <Link href="/ipad" className="hover:text-white transition">
                 iPad
               </Link>
             </li>
             <li>
-              <Link href="/Watch" className="hover:text-white transition">
+              <Link href="/watch" className="hover:text-white transition">
                 Watch
               </Link>
             </li>
             <li>
-              <Link href="/Accessories" className="hover:text-white transition">
+              <Link href="/accessories" className="hover:text-white transition">
                 Accessories
               </Link>
             </li>
