@@ -304,7 +304,7 @@ const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
                             <button
                                 type="submit"
                                 disabled={!inStock}
-                                className={`cursor-pointer w-full h-[47px] rounded-lg font-medium ${inStock
+                                className={`cursor-pointer w-full h-[47px] rounded-lg font-medium flex items-center justify-center gap-2 ${inStock
                                     ? 'bg-green-500 text-white'
                                     : 'bg-[#010101] text-gray-100 cursor-not-allowed opacity-80'
                                     }`}
