@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from "next/image";
 
 export type DataRow = {
   id: number;
@@ -54,8 +55,15 @@ export default function LatestProducts({ details }: LatestProductsProps) {
                            transform-gpu will-change-transform
                            duration-700 ease-[cubic-bezier(.19,1,.22,1)]
                            hover:scale-[1.015] hover:shadow-md"
-                style={{ backgroundImage: `url(${item.img})`, width: cardWidth }}
+                style={{ width: cardWidth }}
               >
+                <Image
+                  src={item.img}
+                  alt={item.Title}
+                  fill
+                  className='object-cover object-center'
+                  sizes='(max-width: 640px) 330px, (max-width: 1024px) 400px, 550px'
+                />
                 {/* sheen sweep */}
                 <span
                   className="pointer-events-none absolute inset-0

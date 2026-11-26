@@ -26,7 +26,10 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    domains: ['web.thundermac.com','francium.lk','thundermac.b-cdn.net'],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'web.thundermac.com' },
+      { protocol: 'https', hostname: 'thundermac.b-cdn.net' },
+    ],
   },
 };
 
