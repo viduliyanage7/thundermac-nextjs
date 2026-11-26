@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Bag } from '@phosphor-icons/react';
+import { Bag, WhatsappLogoIcon } from '@phosphor-icons/react';
 import { useRouter } from "next/navigation";
 
 type VariantItem = {
@@ -305,11 +305,12 @@ const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
                                 type="submit"
                                 disabled={!inStock}
                                 className={`cursor-pointer w-full h-[47px] rounded-lg font-medium ${inStock
-                                    ? 'bg-[#0071E3] text-white'
+                                    ? 'bg-green-500 text-white'
                                     : 'bg-[#010101] text-gray-100 cursor-not-allowed opacity-80'
                                     }`}
                             >
-                                {loading ? "Submitting..." : "Submit"}
+                                <WhatsappLogoIcon size={22} />
+                                {loading ? "Openning Whatsapp..." : "Order Via Whatsapp"}
                             </button>
 
                         </div>
