@@ -39,10 +39,8 @@ const LatestProductDetails = [
 export default function HomePage() {
   return (
     <div className="mt-13">
-      <div className='h-[100vh]'>
-        <div className='h-[100vh]'>
-          <HomeCarousel />
-        </div>
+      <div style={{ height: 'calc(100dvh - 52px)' }}>
+        <HomeCarousel />
       </div>
 
       <Categories />
@@ -63,13 +61,13 @@ export default function HomePage() {
       <HomeMacBookPro />
 
       <div className="w-full mt-10">
-        <Image src="https://thundermac.b-cdn.net/Apple-Mac-mini-home-banner.webp" alt="Mac Essentials" width={1054} height={202} className="object-contain w-full h-auto" />
+        <Image src="https://Thundermac-Images.b-cdn.net/Apple-Mac-mini-home-banner.webp" alt="Mac Essentials" width={1054} height={202} className="object-contain w-full h-auto" priority />
       </div>
 
       <HomeMacMini />
 
       <div className="w-full mt-10">
-        <Image src="https://thundermac.b-cdn.net/Apple-iMac-home-banner.webp" alt="iMac Banner" width={1054} height={202} className="object-contain w-full h-auto" />
+        <Image src="https://Thundermac-Images.b-cdn.net/Apple-iMac-home-banner.webp" alt="iMac Banner" width={1054} height={202} className="object-contain w-full h-auto" priority />
       </div>
 
       <HomeiMac />
@@ -77,7 +75,7 @@ export default function HomePage() {
       <HomeIpad />
 
       <div className="w-full mt-10">
-        <Image src="https://thundermac.b-cdn.net/Apple-Watch-home-banner.webp" alt="Watch Banner" width={1054} height={202} className="object-contain w-full h-auto" />
+        <Image src="https://Thundermac-Images.b-cdn.net/Apple-Watch-home-banner.webp" alt="Watch Banner" width={1054} height={202} className="object-contain w-full h-auto" priority />
       </div>
 
       <HomeWatch />
