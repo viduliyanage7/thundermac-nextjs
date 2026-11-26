@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'web.thundermac.com' },
       { protocol: 'https', hostname: 'thundermac.b-cdn.net' },
+      { protocol: 'https', hostname: 'thundermac-images.b-cdn.net' },
     ],
   },
 };
