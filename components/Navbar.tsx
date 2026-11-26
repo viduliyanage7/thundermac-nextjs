@@ -34,7 +34,8 @@ export default function Navbar() {
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openWithDelay = (href: string) => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setHoveredMenu(href), 120);
+    if (hoveredMenu) setHoveredMenu(href);
+    else hoverTimer.current = setTimeout(() => setHoveredMenu(href), 120);
   };
   const cancelHover = () => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
@@ -43,6 +44,8 @@ export default function Navbar() {
 
   useEffect(() => {
     setHoveredMenu(null);
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    return () => { if (hoverTimer.current) clearTimeout(hoverTimer.current); };
   }, [pathname]);
 
   const menuLinks: Record<
@@ -143,13 +146,13 @@ export default function Navbar() {
 
         {/* Route-based submenus */}
         <div className="absolute left-0 right-0 z-30 top-[56px] md:hidden">
-          {pathname.startsWith('/mac') && <MacSubmenu />}
-          {pathname.startsWith('/iphone') && <IphoneSubmenu />}
-          {pathname.startsWith('/ipad') && <IpadSubmenu />}
-          {pathname.startsWith('/watch') && <WatchSubmenu />}
-          {pathname.startsWith('/airpods') && <AirPodsSubmenu />}
-          {pathname.startsWith('/tv-home') && <TVSubmenu />}
-          {pathname.startsWith('/accessories') && <AccessoriesSubmenu />}
+          {pathname.toLowerCase().startsWith('/mac') && <MacSubmenu />}
+          {pathname.toLowerCase().startsWith('/iphone') && <IphoneSubmenu />}
+          {pathname.toLowerCase().startsWith('/ipad') && <IpadSubmenu />}
+          {pathname.toLowerCase().startsWith('/watch') && <WatchSubmenu />}
+          {pathname.toLowerCase().startsWith('/airpods') && <AirPodsSubmenu />}
+          {pathname.toLowerCase().startsWith('/tv-home') && <TVSubmenu />}
+          {pathname.toLowerCase().startsWith('/accessories') && <AccessoriesSubmenu />}
           {pathname.startsWith('/pre-owned') && <RefurbishedSubmenu />}
         </div>
 
@@ -157,7 +160,6 @@ export default function Navbar() {
         {/* Hover-triggered submenus — render BELOW the nav, don't block link clicks */}
         <div
           className="absolute left-0 right-0 top-full hidden md:block"
-          onMouseLeave={cancelHover}
         >
           {hoveredMenu === '/mac' && (
             <div className="pointer-events-auto">
