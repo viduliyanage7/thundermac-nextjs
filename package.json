@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "deploy": "rsync -avz --delete --exclude='node_modules' --exclude='.next' --exclude='.git' --exclude='.DS_Store' --exclude='*.map' ./ root@167.86.111.157:/var/www/thundermac.com && ssh root@167.86.111.157 'cd /var/www/thundermac.com && npm install && npm run build && pm2 restart thundermac.com  --update-env'"
+    "deploy": "tar -czf deploy.tar.gz --exclude=node_modules --exclude=.next --exclude=.git --exclude=.DS_Store --exclude=*.map * && scp deploy.tar.gz root@167.86.111.157:/var/www/thundermac.com/ && ssh root@167.86.111.157 \"cd /var/www/thundermac.com && tar -xzf deploy.tar.gz && npm install && npm run build && pm2 restart thundermac.com --update-env\""
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
