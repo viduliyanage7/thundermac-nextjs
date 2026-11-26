@@ -74,37 +74,37 @@ export default function Footer() {
           <h3 className="font-bold mb-4 text-lg">Shop</h3>
           <ul className="space-y-4 text-gray-300"> {/* Increased to 4 for more spacing */}
             <li>
-              <Link href="/mac" className="hover:text-white transition">
+              <Link href="/Mac" className="hover:text-white transition">
                 Mac
               </Link>
             </li>
             <li>
-              <Link href="/iphone" className="hover:text-white transition">
+              <Link href="/iPhone" className="hover:text-white transition">
                 iPhone
               </Link>
             </li>
             <li>
-              <Link href="/ipad" className="hover:text-white transition">
+              <Link href="/iPad" className="hover:text-white transition">
                 iPad
               </Link>
             </li>
             <li>
-              <Link href="/watch" className="hover:text-white transition">
+              <Link href="/Watch" className="hover:text-white transition">
                 Watch
               </Link>
             </li>
             <li>
-              <Link href="/accessories" className="hover:text-white transition">
+              <Link href="/Accessories" className="hover:text-white transition">
                 Accessories
               </Link>
             </li>
             <li>
-              <Link href="/iphone" className="hover:text-white transition">
+              <Link href="/iPhone" className="hover:text-white transition">
                 iPhone Price in Sri Lanka
               </Link>
             </li>
             <li>
-              <Link href="/mac" className="hover:text-white transition">
+              <Link href="/Mac" className="hover:text-white transition">
                 MacBook Price in Sri Lanka
               </Link>
             </li>
