@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 type ImageItem = {
   src: string;
@@ -16,42 +16,50 @@ interface ImageSliderProps {
 
 const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
   const sliderRef = useRef<HTMLDivElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+  const scrollInterval = useRef<NodeJS.Timeout | null>(null);
 
   const imageSet = [...images, ...images]; // Duplicate for infinite loop
 
-  useEffect(() => {
+  const startScrolling = () => {
     const slider = sliderRef.current;
     if (!slider) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsVisible(entry.isIntersecting);
-    });
-    observer.observe(slider);
-    return () => observer.disconnect();
-  }, []);
+    stopScrolling(); // Ensure no duplicate intervals
 
-  useEffect(() => {
-    const slider = sliderRef.current;
-    if (!slider || !isVisible || isHovered) return;
-
-    const timer = window.setInterval(() => {
+    scrollInterval.current = setInterval(() => {
       slider.scrollLeft += 1;
 
+      // Reset when reaching halfway
       if (slider.scrollLeft >= slider.scrollWidth / 2) {
         slider.scrollLeft = 0;
       }
-    }, 20);
-    return () => window.clearInterval(timer);
-  }, [isVisible, isHovered]);
+    }, 20); // adjust speed if needed
+  };
+
+  const stopScrolling = () => {
+    if (scrollInterval.current) {
+      clearInterval(scrollInterval.current);
+      scrollInterval.current = null;
+    }
+  };
+
+  // Start scrolling on mount
+  useEffect(() => {
+    startScrolling();
+
+    return () => {
+      stopScrolling();
+    };
+  }, [images]); // Re-run if images change
 
   return (
     <div
       ref={sliderRef}
-      className="scrollbar-hide flex overflow-x-scroll scroll-smooth p-4 space-x-4 mt-10"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className="scrollbar-hide flex overflow-x-scroll p-4 space-x-4 mt-10"
+      onMouseEnter={stopScrolling}
+      onMouseLeave={startScrolling}
+      onTouchStart={stopScrolling}
+      onTouchEnd={startScrolling}
     >
       {imageSet.map((image, idx) => (
         <div

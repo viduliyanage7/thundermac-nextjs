@@ -98,7 +98,10 @@ export default function ProductDetails({ product, variantGroups }: Props) {
           </div>
 
           <Swiper
+          key={`${mainImage}-${subImages.join(',')}`}
             modules={[Navigation, Pagination]}
+            observer={true}
+            observeParents={true}
             onSwiper={(swiper) => {
               setTimeout(() => {
                 if (
@@ -121,7 +124,7 @@ export default function ProductDetails({ product, variantGroups }: Props) {
             }}
 
             pagination={{ clickable: true }}
-            loop={true}
+            loop={subImages.length > 0}
             spaceBetween={10}
             slidesPerView={1}
             className="w-full"
@@ -133,7 +136,6 @@ export default function ProductDetails({ product, variantGroups }: Props) {
                 width={324}
                 height={187}
                 className="object-contain mb-4"
-                onClick={() => setMainImage(product.main_image)}
               />
             </SwiperSlide>
             {subImages.map((image, index) => (
@@ -144,7 +146,6 @@ export default function ProductDetails({ product, variantGroups }: Props) {
                   width={324}
                   height={187}
                   className="object-contain mb-4"
-                  onClick={() => setMainImage(image)}
                 />
               </SwiperSlide>
             ))}
