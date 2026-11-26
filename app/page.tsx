@@ -3,6 +3,7 @@ import { storefrontMetadata } from '@/lib/seo';
 export const revalidate = 60;
 
 import Hero from '@/components/Hero/Hero';
+import HomeCarousel from '@/components/HomeCarousel/HomeCarousel';
 import Image from 'next/image';
 import Categories from './Home/categories';
 import LatestProducts from './Home/latestProducts';
@@ -39,7 +40,9 @@ export default function HomePage() {
   return (
     <div className="mt-13">
       <div className='h-[100vh]'>
-        <Hero />
+        <div className='h-[100vh]'>
+          <HomeCarousel />
+        </div>
       </div>
 
       <Categories />
