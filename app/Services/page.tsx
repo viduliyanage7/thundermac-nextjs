@@ -113,7 +113,7 @@ export default function HomePage() {
     return (
         <div>
             <Image
-                src="/Services/services-hero.webp"
+                src="https://Thundermac-Images.b-cdn.net/services-hero.webp"
                 alt="Services Hero"
                 width={760}
                 height={430}
@@ -148,12 +148,12 @@ export default function HomePage() {
 
             <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 py-10 bg-gray-50 px-4 justify-items-center">
 
-                {renderAccordion(macRepairs, "Mac", "/Services/mac-repair-600x400.webp")}
-                {renderAccordion(iphoneRepairs, "iPhone", "/Services/iphone-repair-1-600x400.webp")}
-                {renderAccordion(ipadRepairs, "iPad", "/Services/ipad-repair-600x400.webp")}
-                {renderAccordion(watchRepairs, "Apple Watch repair", "/Services/frame_94-600x400.webp")}
-                {renderAccordion(airpodsRepairs, "AirPods Repairs", "/Services/frame_942-600x400.webp")}
-                {renderAccordion(software, "Software and OS Support", "/Services/frame_943-600x400.webp")}
+                {renderAccordion(macRepairs, "Mac", "https://Thundermac-Images.b-cdn.net/mac-repair-600x400.webp")}
+                {renderAccordion(iphoneRepairs, "iPhone", "https://Thundermac-Images.b-cdn.net/iphone-repair-1-600x400.webp")}
+                {renderAccordion(ipadRepairs, "iPad", "https://Thundermac-Images.b-cdn.net/ipad-repair-600x400.webp")}
+                {renderAccordion(watchRepairs, "Apple Watch repair", "https://Thundermac-Images.b-cdn.net/frame_94-600x400.webp")}
+                {renderAccordion(airpodsRepairs, "AirPods Repairs", "https://Thundermac-Images.b-cdn.net/frame_942-600x400.webp")}
+                {renderAccordion(software, "Software and OS Support", "https://Thundermac-Images.b-cdn.net/frame_943-600x400.webp")}
             </div>
         </div>
     );
