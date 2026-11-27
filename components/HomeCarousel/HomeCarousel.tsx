@@ -58,7 +58,7 @@ function VideoSlide({ video, active }: { video: VideoItem; active: boolean }) {
 }
 
 export default function HomeCarousel() {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
   const [videos,   setVideos]   = useState<VideoItem[]>([]);
   const [current,  setCurrent]  = useState(0);
   const [loading,  setLoading]  = useState(true);
@@ -74,8 +74,8 @@ export default function HomeCarousel() {
 
   // Fetch videos whenever mobile/desktop switches
   useEffect(() => {
+    if (isMobile === null) return;
     let cancelled = false;
-    setLoading(true);
     setCurrent(0);
 
     const type = isMobile ? "mobile" : "desktop";
@@ -86,8 +86,14 @@ export default function HomeCarousel() {
       posterUrl: "",
     };
 
+    setVideos([appleVideo]);
+    setLoading(false);
+
     fetch(`/api/hhs-videos?type=${type}`)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`Failed to fetch videos: ${r.status}`);
+        return r.json();
+      })
       .then((data) => {
         if (!cancelled) {
           setVideos([appleVideo, ...(data.videos ?? [])]);
@@ -136,7 +142,7 @@ export default function HomeCarousel() {
             idx === current ? "opacity-100 z-10" : "opacity-0 z-0"
           }`}
         >
-          {Math.abs(idx - current) <= 1 && (
+          {(idx === current || idx === (current + 1) % videos.length) && (
             <VideoSlide video={video} active={idx === current} />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 z-10" />
