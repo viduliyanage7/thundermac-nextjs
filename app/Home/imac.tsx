@@ -81,7 +81,7 @@ GROUP_CONCAT(
             <ProductNavigator products={rows} category={"iMac"} />
 
             <div className='pl-6 md:pl-20 flex flex-col items-center'>
-                <Link href="/mac">
+                <Link href="/Mac">
                     <div className='flex items-center text-[#171717] mt-10'>
                         <p>View More iMacs</p>
                         <ArrowLongRightIcon className="w-5 h-5 ml-3" />

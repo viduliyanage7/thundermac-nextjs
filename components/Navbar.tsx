@@ -144,19 +144,6 @@ export default function Navbar() {
         </div>
 
 
-        {/* Route-based submenus */}
-        <div className="absolute left-0 right-0 z-30 top-[56px] md:hidden">
-          {pathname.toLowerCase().startsWith('/mac') && <MacSubmenu />}
-          {pathname.toLowerCase().startsWith('/iphone') && <IphoneSubmenu />}
-          {pathname.toLowerCase().startsWith('/ipad') && <IpadSubmenu />}
-          {pathname.toLowerCase().startsWith('/watch') && <WatchSubmenu />}
-          {pathname.toLowerCase().startsWith('/airpods') && <AirPodsSubmenu />}
-          {pathname.toLowerCase().startsWith('/tv-home') && <TVSubmenu />}
-          {pathname.toLowerCase().startsWith('/accessories') && <AccessoriesSubmenu />}
-          {pathname.startsWith('/pre-owned') && <RefurbishedSubmenu />}
-        </div>
-
-
         {/* Hover-triggered submenus — render BELOW the nav, don't block link clicks */}
         <div
           className="absolute left-0 right-0 top-full hidden md:block"
