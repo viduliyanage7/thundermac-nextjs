@@ -5,7 +5,7 @@ import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
 import ProductCards from '../productCard';
 import InteractiveVideo from './videoComponent';
-import MacEssentials from '../mac/essentials';
+import MacEssentials from '../Mac/essentials';
 
 
 export const metadata = {
