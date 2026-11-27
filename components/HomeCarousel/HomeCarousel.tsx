@@ -61,7 +61,6 @@ export default function HomeCarousel() {
   const [isMobile, setIsMobile] = useState<boolean | null>(null);
   const [videos,   setVideos]   = useState<VideoItem[]>([]);
   const [current,  setCurrent]  = useState(0);
-  const [loading,  setLoading]  = useState(true);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Detect mobile
@@ -83,11 +82,10 @@ export default function HomeCarousel() {
       guid: `apple-vapor-${type}`,
       title: "Apple hero video",
       hlsUrl: `https://www.apple.com/105/media/us/home/2026/8516391c-1e00-4c98-a415-70f4a42024dc/anim/vapor/${isMobile ? 'small' : 'large'}_2x.mp4`,
-      posterUrl: "",
+      posterUrl: `https://Thundermac-Images.b-cdn.net/iphone_18_preload_2x_${isMobile ? "small" : "large"}.webp`,
     };
 
     setVideos([appleVideo]);
-    setLoading(false);
 
     fetch(`/api/hhs-videos?type=${type}`)
       .then((r) => {
@@ -97,11 +95,10 @@ export default function HomeCarousel() {
       .then((data) => {
         if (!cancelled) {
           setVideos([appleVideo, ...(data.videos ?? [])]);
-          setLoading(false);
         }
       })
       .catch(() => {
-        if (!cancelled) { setVideos([appleVideo]); setLoading(false); }
+        if (!cancelled) setVideos([appleVideo]);
       });
 
     return () => { cancelled = true; };
@@ -130,11 +127,13 @@ export default function HomeCarousel() {
   const prev = () => goTo((current - 1 + videos.length) % videos.length);
   const next = () => goTo((current + 1) % videos.length);
 
-  if (!loading && videos.length === 0) return null;
-
   return (
     // Fill whatever height the parent gives it — no fixed h-screen here
     <section className="relative w-full h-full max-h-full overflow-hidden bg-black">
+      <picture>
+        <source media="(max-width: 767px)" srcSet="https://Thundermac-Images.b-cdn.net/iphone_18_preload_2x_small.webp" />
+        <img src="https://Thundermac-Images.b-cdn.net/iphone_18_preload_2x_large.webp" alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center" />
+      </picture>
       {videos.map((video, idx) => (
         <div
           key={video.guid}
@@ -148,12 +147,6 @@ export default function HomeCarousel() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 z-10" />
         </div>
       ))}
-
-      {loading && (
-        <div className="absolute inset-0 flex items-center justify-center z-30">
-          <div className="w-10 h-10 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-        </div>
-      )}
 
       {videos.length > 1 && (
         <>
