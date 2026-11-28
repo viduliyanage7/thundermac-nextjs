@@ -71,7 +71,7 @@ export default function Navbar() {
           <div className="flex items-center flex-shrink-0">
             <Link href="/" className="flex items-center">
               <Image
-                src="/logo.webp"
+                src="https://Thundermac-Images.b-cdn.net/logo.webp"
                 alt="ThunderMac Logo"
                 width={120}
                 height={40}
