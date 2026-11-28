@@ -53,15 +53,15 @@ export default function Navbar() {
     string
   > = {
     Home: '/',
-    iPhone: '/iPhone',
-    Mac: '/Mac',
-    iPad: '/iPad',
-    Watch: '/Watch',
-    AirPods: '/AirPods',
-    'TV & Home': '/TV-Home',
-    Accessories: '/Accessories',
+    iPhone: '/iphone',
+    Mac: '/mac',
+    iPad: '/ipad',
+    Watch: '/watch',
+    AirPods: '/airpods',
+    'TV & Home': '/tv-home',
+    Accessories: '/accessories',
     'Pre-Owned': '/pre-owned',
-    Services: '/Services',
+    Services: '/services',
   };
 
   return (

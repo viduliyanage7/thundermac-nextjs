@@ -50,7 +50,7 @@ export default function TvSubmenu() {
       <div className="overflow-x-auto px-10">
         <div className="mt-10 flex w-max gap-20 items-center md:mx-auto md:w-auto md:max-w-[80%] md:flex-wrap md:justify-center">
           {Items.map((item, index) => {
-            const href = `/iPhone/${item.path}`;
+            const href = `/iphone/${item.path}`;
             const hrefLower = href.toLowerCase();
             const isSelected =
               current === hrefLower || current.startsWith(`${hrefLower}/`);

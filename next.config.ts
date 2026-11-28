@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  async rewrites() {
+    return ['Accessories', 'AirPods', 'iPad', 'iPhone', 'Mac', 'Services', 'TV-Home', 'Watch'].map((route) => ({
+      source: `/${route.toLowerCase()}/:path*`,
+      destination: `/${route}/:path*`,
+    }));
+  },
   async redirects() {
     return [
       {

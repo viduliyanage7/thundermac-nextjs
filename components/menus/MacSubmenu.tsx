@@ -45,7 +45,7 @@ export default function TvSubmenu() {
       <div className="overflow-x-auto px-10">
         <div className="flex gap-15 items-center justify-center w-max mx-auto">
           {Items.map((item, index) => {
-            const href = `/Mac/${item.path}`;
+            const href = `/mac/${item.path}`;
             const hrefLower = href.toLowerCase();
             const isSelected =
               current === hrefLower || current.startsWith(`${hrefLower}/`); // also highlight nested routes
