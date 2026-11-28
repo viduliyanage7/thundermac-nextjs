@@ -16,12 +16,12 @@ interface SubmenuItem {
 
 
 const Items: SubmenuItem[] = [
-  { src: "/iPad/ipad.svg",          label: "iPad",          width: 30, height: 56, path: "ipad" },
-  { src: "/iPad/ipad_air.svg",      label: "iPad Air",      width: 41, height: 56, path: "ipad-air" },
-  { src: "/iPad/ipad_pro.svg",      label: "iPad Pro",      width: 41, height: 56, path: "ipad-pro" },
-  { src: "/iPad/pencil.svg",        label: "Apple Pencil",  width:  4, height: 56, path: "pencil" },
-  { src: "/iPad/keyboard.svg",      label: "Keyboards",     width: 54, height: 56, path: "keyboard" },
-  { src: "/iPad/accessories.svg",   label: "Accessories",   width: 30, height: 56, path: "accessories" },
+  { src: "https://Thundermac-Images.b-cdn.net/ipad/ipad.svg",          label: "iPad",          width: 30, height: 56, path: "ipad" },
+  { src: "https://Thundermac-Images.b-cdn.net/ipad/ipad_air.svg",      label: "iPad Air",      width: 41, height: 56, path: "ipad-air" },
+  { src: "https://Thundermac-Images.b-cdn.net/ipad/ipad_pro.svg",      label: "iPad Pro",      width: 41, height: 56, path: "ipad-pro" },
+  { src: "https://Thundermac-Images.b-cdn.net/ipad/pencil.svg",        label: "Apple Pencil",  width:  4, height: 56, path: "pencil" },
+  { src: "https://Thundermac-Images.b-cdn.net/ipad/keyboard.svg",      label: "Keyboards",     width: 54, height: 56, path: "keyboard" },
+  { src: "https://Thundermac-Images.b-cdn.net/ipad/accessories.svg",   label: "Accessories",   width: 30, height: 56, path: "accessories" },
 ];
 
 

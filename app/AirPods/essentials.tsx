@@ -52,7 +52,7 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="/AirPods/airpods_max.webp"
+            src="https://Thundermac-Images.b-cdn.net/airpods/airpods_max.webp"
             alt="AirPods Max"
             width={760}
             height={430}
@@ -95,7 +95,7 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="/AirPods/airpods-pro.webp"
+            src="https://Thundermac-Images.b-cdn.net/airpods/airpods-pro.webp"
             alt="AirPods Pro"
             width={760}
             height={430}

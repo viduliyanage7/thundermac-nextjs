@@ -52,7 +52,7 @@ export default function IPhoneEssentials() {
           </div>
 
           <Image
-            src="/iPhone/pre_owned_iphones.webp"
+            src="https://Thundermac-Images.b-cdn.net/iphone/pre_owned_iphones.webp"
             alt="Pre-Owned iPhones"
             width={760}
             height={430}
@@ -95,7 +95,7 @@ export default function IPhoneEssentials() {
           </div>
 
           <Image
-            src="/iPhone/iphone_accessories.webp" 
+            src="https://Thundermac-Images.b-cdn.net/iphone/iphone_accessories.webp" 
             alt="iPhone Accessories"
             width={760}
             height={430}

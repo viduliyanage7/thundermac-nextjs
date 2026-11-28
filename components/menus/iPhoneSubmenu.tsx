@@ -16,19 +16,19 @@ interface SubmenuItem {
 
 
 const Items: SubmenuItem[] = [
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-duo.png", label: "iPhone Duo", width: 40, height: 14, path: "iphone-duo" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-18-pro.png", label: "iPhone 18 Pro", width: 40, height: 14, path: "iphone-18-pro" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-17-pro.webp", label: "iPhone 17 Pro", width: 40, height: 14, path: "iphone-17-pro" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-17-air.webp", label: "iPhone Air", width: 40, height: 7, path: "iphone-air" },
-  { src: "https://Thundermac-Images.b-cdn.net//iphone-17.webp", label: "iPhone 17", width: 40, height: 7, path: "iphone-17" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-16-pro.webp", label: "iPhone 16 Pro", width: 40, height: 10, path: "iphone-16-pro" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-16.webp", label: "iPhone 16", width: 40, height: 10, path: "iphone-16" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-16-e.webp", label: "iPhone 16e", width: 40, height: 10, path: "iphone-16-e" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-15.webp", label: "iPhone 15", width: 40, height: 7, path: "iphone-15" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-14.webp", label: "iPhone 14", width: 40, height: 7, path: "iphone-14" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-13.webp", label: "iPhone 13", width: 40, height: 14, path: "iphone-13" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-duo.png", label: "iPhone Duo", width: 40, height: 14, path: "iphone-duo" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-18-pro.png", label: "iPhone 18 Pro", width: 40, height: 14, path: "iphone-18-pro" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-17-pro.webp", label: "iPhone 17 Pro", width: 40, height: 14, path: "iphone-17-pro" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-17-air.webp", label: "iPhone Air", width: 40, height: 7, path: "iphone-air" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-17.webp", label: "iPhone 17", width: 40, height: 7, path: "iphone-17" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-16-pro.webp", label: "iPhone 16 Pro", width: 40, height: 10, path: "iphone-16-pro" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-16.webp", label: "iPhone 16", width: 40, height: 10, path: "iphone-16" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-16-e.webp", label: "iPhone 16e", width: 40, height: 10, path: "iphone-16-e" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-15.webp", label: "iPhone 15", width: 40, height: 7, path: "iphone-15" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-14.webp", label: "iPhone 14", width: 40, height: 7, path: "iphone-14" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-13.webp", label: "iPhone 13", width: 40, height: 14, path: "iphone-13" },
   // { src: "/iPhone/airtag.svg", label: "AirTag", width: 32, height: 49, path: "airtag" },
-  { src: "https://Thundermac-Images.b-cdn.net/iphone-accesories.png", label: "Accessories", width: 63, height: 34, path: "iphone-accessories" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone-accesories.png", label: "Accessories", width: 63, height: 34, path: "iphone-accessories" },
 ];
 
 

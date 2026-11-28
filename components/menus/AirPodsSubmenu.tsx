@@ -15,11 +15,12 @@ interface SubmenuItem {
 
 
 const Items: SubmenuItem[] = [
-  { src: "/AirPods/Airpods_2.svg",  label: "AirPods 2",  width: 27, height: 56, path: "airpods-2" },
-  { src: "/AirPods/Airpods_3.svg",  label: "AirPods 3",  width: 27, height: 56, path: "airpods-3" },
-  { src: "/AirPods/airpods_4.svg",  label: "AirPods 4",  width: 35, height: 56, path: "airpods-4" },
-  { src: "/AirPods/airpods_pro.svg",label: "AirPods Pro",width: 35, height: 56, path: "airpods-pro" },
-  { src: "/AirPods/airpods_max.svg",label: "AirPods Max",width: 35, height: 56, path: "airpods-max" },
+  { src: "https://Thundermac-Images.b-cdn.net/airpods/Airpods_2.svg",  label: "AirPods 2",  width: 27, height: 56, path: "airpods-2" },
+  { src: "https://Thundermac-Images.b-cdn.net/airpods/Airpods_3.svg",  label: "AirPods 3",  width: 27, height: 56, path: "airpods-3" },
+  { src: "https://Thundermac-Images.b-cdn.net/airpods/airpods_4.svg",  label: "AirPods 4",  width: 35, height: 56, path: "airpods-4" },
+  { src: "https://Thundermac-Images.b-cdn.net/airpods/airpods_4.svg",  label: "AirPods 5",  width: 35, height: 56, path: "airpods-5" },
+  { src: "https://Thundermac-Images.b-cdn.net/airpods/airpods_pro.svg",label: "AirPods Pro",width: 35, height: 56, path: "airpods-pro" },
+  { src: "https://Thundermac-Images.b-cdn.net/airpods/airpods_max.svg",label: "AirPods Max",width: 35, height: 56, path: "airpods-max" },
 ];
 
 

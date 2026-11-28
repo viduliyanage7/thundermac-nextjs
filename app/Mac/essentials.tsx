@@ -52,7 +52,7 @@ export default function MacEssentials() {
           </div>
 
           <Image
-            src="/Mac/mac-banner.webp"
+            src="https://Thundermac-Images.b-cdn.net/mac/mac-banner.webp"
             alt="Pre-Owned Macs"
             width={760}
             height={430}
@@ -95,7 +95,7 @@ export default function MacEssentials() {
           </div>
 
           <Image
-            src="/Mac/mac_accessories.webp"
+            src="https://Thundermac-Images.b-cdn.net/mac/mac_accessories.webp"
             alt="Mac Accessories"
             width={760}
             height={430}

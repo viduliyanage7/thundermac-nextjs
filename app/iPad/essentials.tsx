@@ -52,7 +52,7 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="/iPad/preowned-ipads.webp"
+            src="https://Thundermac-Images.b-cdn.net/ipad/preowned-ipads.webp"
             alt="Pre-Owned iPads"
             width={760}
             height={430}
@@ -95,7 +95,7 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="/iPad/ipad-accessories.webp"
+            src="https://Thundermac-Images.b-cdn.net/ipad/ipad-accessories.webp"
             alt="iPad Accessories"
             width={760}
             height={430}

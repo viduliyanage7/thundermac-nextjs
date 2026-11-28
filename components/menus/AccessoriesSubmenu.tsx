@@ -15,10 +15,10 @@ interface SubmenuItem {
 
 
 const Items: SubmenuItem[] = [
-  { src: "/accessories.svg", label: "Mac Accessories", width: 33, height: 34, path: "mac-accessories" },
-  { src: "/iPhone/iphone_accessories.svg", label: "iPhone Accessories", width: 33, height: 34, path: "iphone-accessories" },
-  { src: "/iPad/accessories.svg", label: "iPad Accessories", width: 30, height: 56, path: "ipad-accessories" },
-  { src: "/Watch/accessories.svg", label: "Watch Accessories", width: 22, height: 56, path: "watch-accesories" },
+  { src: "https://Thundermac-Images.b-cdn.net/mac/accessories.svg", label: "Mac Accessories", width: 33, height: 34, path: "mac-accessories" },
+  { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone_accessories.svg", label: "iPhone Accessories", width: 33, height: 34, path: "iphone-accessories" },
+  { src: "https://Thundermac-Images.b-cdn.net/ipad/accessories.svg", label: "iPad Accessories", width: 30, height: 56, path: "ipad-accessories" },
+  { src: "https://Thundermac-Images.b-cdn.net/watch/accessories.svg", label: "Watch Accessories", width: 22, height: 56, path: "watch-accesories" },
 ];
 
 
