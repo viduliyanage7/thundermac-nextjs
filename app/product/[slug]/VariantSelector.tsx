@@ -26,7 +26,7 @@ type Props = {
     productName: string;
 };
 
-export default function VariantSelector({ variantGroups, price: initialPrice, id, setImages, pre_order, inventory }: Props) {
+export default function VariantSelector({ variantGroups, price: initialPrice, id, setImages, pre_order, inventory, productName }: Props) {
     const [selectedVariants, setSelectedVariants] = useState<{ [key: string]: string }>({});
     const [price, setPrice] = useState<number | null>(initialPrice);
     // const [variantPrices, setVariantPrices] = useState<{ [key: string]: number }>({});
@@ -137,7 +137,29 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
         const email = formData.get("email");
 
         // Format and open WhatsApp message
-        const message = `Hello, I am interested in your product.\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nProduct ID: ${id}\nVariants: ${selectedVariantsString}`;
+        const formattedVariants = variantGroups
+            .filter(group => selectedVariants[group.attribute_name])
+            .map((group) => {
+                const variantItems = group.variants?.split(',').map((item) => {
+                    const [name, color, image] = item.split(':');
+                    return { name, color: color || null };
+                }) ?? [];
+                
+                const isColorGroup = variantItems.some((variant) => variant.color);
+                const attrName = isColorGroup ? 'Color' : group.attribute_name;
+                
+                return `${attrName}: ${selectedVariants[group.attribute_name]}`;
+            })
+            .join('\n');
+
+        const message = `Hello, I am interested in pre-ordering the ${productName}.
+            \n\nName: ${name}
+            Phone: ${phone}
+            Email: ${email}
+            \nProduct ID: ${id}
+            Product: ${productName}
+            ${formattedVariants}
+        `;
         const whatsappUrl = `https://wa.me/94765339172?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank');
 
@@ -152,6 +174,7 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
             }),
             headers: { "Content-Type": "application/json" },
         });
+
 
 
         setLoading(false);

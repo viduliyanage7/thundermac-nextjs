@@ -52,10 +52,11 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="/iPad/preowned-ipads.webp"
+            src="https://Thundermac-Images.b-cdn.net/ipad/preowned-ipads.webp"
             alt="Pre-Owned iPads"
             width={760}
             height={430}
+            sizes="(min-width: 2000px) 850px, (min-width: 768px) calc((100vw - 360px) / 2), calc(100vw - 80px)"
             className="w-full h-full mt-4 md:mt-6
                        transform-gpu transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)]
                        group-hover:scale-[1.05]"
@@ -95,10 +96,11 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="/iPad/ipad-accessories.webp"
+            src="https://Thundermac-Images.b-cdn.net/ipad/ipad-accessories.webp"
             alt="iPad Accessories"
             width={760}
             height={430}
+            sizes="(min-width: 2000px) 850px, (min-width: 768px) calc((100vw - 360px) / 2), calc(100vw - 80px)"
             className="w-full h-full mt-4 md:mt-6
                        transform-gpu transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)]
                        group-hover:scale-[1.05]"

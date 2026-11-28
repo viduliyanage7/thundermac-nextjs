@@ -1,71 +1,110 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useMobileViewport, useVideoSource } from "@/components/Hero/useVideoSource";
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export default function InteractiveVideo() {
-    const videoRef = useRef<HTMLVideoElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const frameRef = useRef<HTMLDivElement>(null);
 
+    const scrollYRef = useRef(0);
+    const animRAF = useRef<number | null>(null);
+    const scheduled = useRef(false);
+
+    const videoRef = useRef<HTMLVideoElement | null>(null);
+    const isMobile = useMobileViewport();
+    const source = isMobile
+        ? "https://vz-df10def1-2f0.b-cdn.net/fdaaf0b6-180e-4cc9-8611-89c41d1dde11/playlist.m3u8"
+        : "https://vz-df10def1-2f0.b-cdn.net/fdaaf0b6-180e-4cc9-8611-89c41d1dde11/playlist.m3u8";
+    useVideoSource(videoRef, isMobile === null ? null : source);
+
+    // ---- Scroll-driven animation without perpetual loop ----
     useEffect(() => {
-        const video = videoRef.current;
-        if (!video) return;
-
-        const mobile = window.matchMedia('(width < 768px)');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let frame = 0;
-        let visible = false;
-
-        const update = () => {
-            frame = 0;
-            const progress = reducedMotion.matches ? 0 : Math.min(Math.max(window.scrollY - 50, 0), 150) / 150;
-            video.style.padding = `${progress * (mobile.matches ? 30 : 80)}px`;
-            video.style.borderRadius = `${progress * (mobile.matches ? 40 : 100)}px`;
-        };
-
-        const schedule = () => {
-            if (visible && !frame) frame = requestAnimationFrame(update);
-        };
-
-        const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            if (visible) {
-                schedule();
-            } else if (frame) {
-                cancelAnimationFrame(frame);
-                frame = 0;
+        const onScroll = () => {
+            scrollYRef.current = window.scrollY;
+            if (!scheduled.current) {
+                scheduled.current = true;
+                animRAF.current = requestAnimationFrame(runAnimationStep);
             }
-        });
-        observer.observe(video);
-        window.addEventListener('scroll', schedule, { passive: true });
-        mobile.addEventListener('change', schedule);
-        reducedMotion.addEventListener('change', schedule);
+        };
 
+        const runAnimationStep = () => {
+            scheduled.current = false;
+
+            const SCROLL_THRESHOLD = 220;
+            const MAX_RANGE = 150;
+
+            const effective = Math.max(0, scrollYRef.current - SCROLL_THRESHOLD);
+            const clamped = Math.min(effective, MAX_RANGE);
+
+            const isMobile = window.innerWidth < 768;
+            const maxRadius = isMobile ? 20 : 20;
+            const maxScaleInset = isMobile ? 0.06 : 0.11; // visual “padding” via scale
+
+            const t = clamped / MAX_RANGE;
+
+            const targetRadius = maxRadius * t;
+            const targetScale = 1 - maxScaleInset * t;
+
+            const frame = frameRef.current;
+            const video = videoRef.current;
+
+            if (frame) {
+                const prevScale = parseFloat(frame.dataset.scale || '1');
+                const nextScale = lerp(prevScale, targetScale, 0.12);
+                frame.style.transform = `scale(${nextScale})`;
+                frame.dataset.scale = String(nextScale);
+            }
+            if (video) {
+                const prevR = parseFloat(video.dataset.r || '0');
+                const nextR = lerp(prevR, targetRadius, 0.12);
+                video.style.borderRadius = `${nextR}px`;
+                video.dataset.r = String(nextR);
+            }
+
+            // stop requesting frames unless another scroll arrives
+            animRAF.current = null;
+        };
+
+        // passive listener to avoid blocking scrolling
+        window.addEventListener('scroll', onScroll, { passive: true });
         return () => {
-            observer.disconnect();
-            if (frame) cancelAnimationFrame(frame);
-            window.removeEventListener('scroll', schedule);
-            mobile.removeEventListener('change', schedule);
-            reducedMotion.removeEventListener('change', schedule);
+            window.removeEventListener('scroll', onScroll);
+            if (animRAF.current) cancelAnimationFrame(animRAF.current);
         };
     }, []);
 
     return (
-        <div className="w-full h-full overflow-hidden relative cursor-pointer">
-            <video
-                ref={videoRef}
-                autoPlay
-                muted
-                playsInline
-                preload="auto"
-                loop
-                className="aspect-[9/16] w-full box-border object-cover md:aspect-video"
-                onClick={() => {
-                    const video = videoRef.current;
-                    if (video?.paused) video.play();
-                    else video?.pause();
-                }}
+        <div
+            ref={containerRef}
+            className="w-full h-auto overflow-hidden relative"
+            style={{ boxSizing: 'border-box' }}
+        >
+            {/* frame wrapper for scale transform (no layout thrash) */}
+            <div
+                ref={frameRef}
+                className="relative z-20"
+                style={{ transformOrigin: 'center', willChange: 'transform' }}
             >
-                <source src="/AirPods/airpods_trailer.mp4" type="video/mp4" />
-            </video>
+                <div className="relative w-full h-screen overflow-hidden">
+                <video
+                    ref={videoRef}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    autoPlay
+                    muted
+                    playsInline
+                    loop
+                    poster={
+                        isMobile
+                            ? "https://Thundermac-Images.b-cdn.net/airpods_startframe__fesgym4ta7u6_small.jpg"
+                            : "https://Thundermac-Images.b-cdn.net/airpods_startframe__fesgym4ta7u6_large.jpg"
+                    }
+                />
+                </div>
+            </div>
         </div>
     );
 }
+

@@ -7,7 +7,7 @@ import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
 import ProductCards from '../productCard';
 import VideoComponent from './videoComponent';
-import EssentialsWrapper from './EssentialsWrapper';
+import Essentials from './essentials';
 
 export const metadata = storefrontMetadata("/airpods");
 
@@ -78,7 +78,7 @@ GROUP_CONCAT(
     );
 
     return (
-        <div className="md:p-0 max-w-[2000px] mx-auto mt-[64px] md:mt-[0px]">
+        <div className="md:p-0 max-w-[2000px] mx-auto mt-[200px] md:mt-[0px]">
             <div className="w-full mx-auto px-6 md:px-10 flex flex-col  md:flex-row justify-between items-left gap-1 mb-0 pb-7 lg:pt-20">
                 <p className="text-[30px] lg:text-[57px]  font-bold text-left">AirPods</p>
                 <p className="text-[15px] leading-[19px] lg:text-[22px]  font-bold leading-7 text-left md:text-right md:mt-5">
@@ -93,7 +93,7 @@ GROUP_CONCAT(
             <div className="mt-10 pl-4 pr-4 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
                 <ProductCards products={rows} />
             </div>
-            <EssentialsWrapper />
+            <Essentials />
         </div>
     );
 }

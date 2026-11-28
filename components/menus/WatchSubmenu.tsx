@@ -15,12 +15,12 @@ interface SubmenuItem {
 
 
 const Items: SubmenuItem[] = [
-  { src: "/Watch/watch-10.svg",     label: "Apple Watch Series 10", width: 27, height: 56, path: "watch" },
-  { src: "/Watch/watch-ultra-2.svg",label: "Apple Watch Ultra 2",   width: 28, height: 56, path: "watch-ultra" },
-  { src: "/Watch/watch-se.svg",     label: "Apple Watch SE",        width: 25, height: 56, path: "watch-se" },
-  { src: "/Watch/bands.svg",        label: "Bands",                 width: 17, height: 56, path: "bands" },
-  { src: "/Watch/airpods.svg",      label: "AirPods",               width: 38, height: 56, path: "airpods" },
-  { src: "/Watch/accessories.svg",  label: "Accessories",           width: 22, height: 56, path: "accessories" },
+  { src: "https://Thundermac-Images.b-cdn.net/watch/watch-10.svg",     label: "Apple Watch Series 10", width: 27, height: 56, path: "watch" },
+  { src: "https://Thundermac-Images.b-cdn.net/watch/watch-ultra-2.svg",label: "Apple Watch Ultra 2",   width: 28, height: 56, path: "watch-ultra" },
+  { src: "https://Thundermac-Images.b-cdn.net/watch/watch-se.svg",     label: "Apple Watch SE",        width: 25, height: 56, path: "watch-se" },
+  { src: "https://Thundermac-Images.b-cdn.net/watch/bands.svg",        label: "Bands",                 width: 17, height: 56, path: "bands" },
+  { src: "https://Thundermac-Images.b-cdn.net/watch/airpods.svg",      label: "AirPods",               width: 38, height: 56, path: "airpods" },
+  { src: "https://Thundermac-Images.b-cdn.net/watch/accessories.svg",  label: "Accessories",           width: 22, height: 56, path: "accessories" },
 ];
 
 export default function TvSubmenu() {
@@ -41,7 +41,7 @@ export default function TvSubmenu() {
       <div className="overflow-x-auto px-10">
         <div className="flex gap-15 items-center justify-center w-max mx-auto">
           {Items.map((item, index) => {
-            const href = `/Watch/${item.path}`;
+            const href = `/watch/${item.path}`;
             const hrefLower = href.toLowerCase();
             const isSelected =
               current === hrefLower || current.startsWith(`${hrefLower}/`); // also highlight nested routes

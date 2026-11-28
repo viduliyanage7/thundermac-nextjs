@@ -43,7 +43,7 @@ export default async function MacPage() {
 
 
   return (
-    <div className="md:p-0 max-w-[2000px] mx-auto mt-[64px] md:mt-[0px]">
+    <div className="md:p-0 max-w-[2000px] mx-auto mt-[200px] md:mt-[0px]">
       <div className="w-full mx-auto px-6 md:px-10 flex flex-col  md:flex-row justify-between items-left gap-1 mb-0 pb-7 lg:pt-20">
         <p className="text-[30px] lg:text-[57px]  font-bold text-left">Mac</p>
         <p className="text-[15px] leading-[19px] lg:text-[22px]  font-bold leading-7 text-left md:text-right md:mt-5">
@@ -65,13 +65,13 @@ export default async function MacPage() {
       <section className="px-6 md:px-20 py-10 text-gray-700 text-[15px] leading-relaxed max-w-[1000px] mx-auto">
         <h2 className="text-2xl font-semibold mb-4">Buy Your MacBook in Sri Lanka from ThunderMac</h2>
         <p>
-          ThunderMac offers a complete range of Apple MacBooks in Sri Lanka â€” from the sleek and lightweight&nbsp;
+          ThunderMac offers a complete range of Apple MacBooks in Sri Lanka Ã¢â‚¬â€ from the sleek and lightweight&nbsp;
           <strong>MacBook Air</strong> to the high-performance <strong>MacBook Pro</strong> with M1, M2, and the latest M3 chips.
           We provide competitive <strong>MacBook prices in Sri Lanka</strong> along with official Apple warranty,
           installment plans, and after-sales support.
         </p>
         <p className="mt-3">
-          Whether youâ€™re looking for a <strong>MacBook Pro M2 in 2025</strong>, a budget-friendly&nbsp;
+          Whether youÃ¢â‚¬â„¢re looking for a <strong>MacBook Pro M2 in 2025</strong>, a budget-friendly&nbsp;
           <strong>MacBook Air</strong>, or the latest <strong>MacBook Pro 16-inch</strong> model, ThunderMac is your trusted
           Apple reseller in Colombo. Explore genuine <strong>Apple MacBooks for sale in Sri Lanka</strong> and enjoy
           same-day delivery, affordable deals, and the best customer experience in the country.

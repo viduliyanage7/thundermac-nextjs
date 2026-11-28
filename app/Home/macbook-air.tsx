@@ -83,7 +83,7 @@ GROUP_CONCAT(
             <div className="p-6 md:p-0 max-w-[2000px] mx-auto">
 
                 <div className='pl-6 md:pl-20 flex flex-col items-center'>
-                    <Link href="/Mac">
+                    <Link href="/mac">
                         <div className='flex items-center text-[#171717] mt-10'>
                             <p>View More MacBooks</p>
                             <ArrowLongRightIcon className="w-5 h-5 ml-3" />

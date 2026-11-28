@@ -35,7 +35,7 @@ ORDER BY p.sort_order;
 
   return (
     <div>
-      <div className="md:p-0 max-w-[2000px] mx-auto mt-[64px] md:mt-[0px]">
+      <div className="md:p-0 max-w-[2000px] mx-auto mt-[200px] md:mt-[0px]">
         <div className="max-w-[1400px] w-full mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-4 mb-0 pb-7 lg:pt-20 items-center">
           <p className="md:text-[57px] font-bold text-left text-[37px]">iMac</p>
         </div>

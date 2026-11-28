@@ -11,6 +11,7 @@ export const storefrontPages = {
   "/airpods/airpods-2": "AirPods (2nd generation)",
   "/airpods/airpods-3": "AirPods (3rd generation)",
   "/airpods/airpods-4": "AirPods 4",
+  "/airpods/airpods-5": "AirPods 5",
   "/airpods/airpods-max": "AirPods Max",
   "/airpods/airpods-pro": "AirPods Pro",
   "/airpods": "AirPods Prices in Sri Lanka",

@@ -14,9 +14,9 @@ interface SubmenuItem {
 }
 
 const Items: SubmenuItem[] = [
-  { src: "/TV/tv-4k.svg", label: "Apple TV 4K", width: 42, height: 30, path: "tv-4k" },
-  { src: "/TV/homepodmini.svg", label: "HomePod mini", width: 35, height: 10, path: "homepod-mini" },
-  { src: "/TV/homepod.svg", label: "HomePod", width: 60, height: 56, path: "homepod" },
+  { src: "https://Thundermac-Images.b-cdn.net/tv/tv-4k.svg", label: "Apple TV 4K", width: 42, height: 30, path: "tv-4k" },
+  { src: "https://Thundermac-Images.b-cdn.net/tv/homepodmini.svg", label: "HomePod mini", width: 35, height: 10, path: "homepod-mini" },
+  { src: "https://Thundermac-Images.b-cdn.net/tv/homepod.svg", label: "HomePod", width: 60, height: 56, path: "homepod" },
 ];
 
 export default function TvSubmenu() {
@@ -37,7 +37,7 @@ export default function TvSubmenu() {
       <div className="overflow-x-auto px-10">
         <div className="flex gap-15 items-center justify-center w-max mx-auto">
           {Items.map((item, index) => {
-            const href = `/TV-Home/${item.path}`;
+            const href = `/tv-home/${item.path}`;
             const hrefLower = href.toLowerCase();
             const isSelected =
               current === hrefLower || current.startsWith(`${hrefLower}/`); // also highlight nested routes

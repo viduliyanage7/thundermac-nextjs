@@ -56,10 +56,11 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="/Watch/watch-straps.webp"
+            src="https://Thundermac-Images.b-cdn.net/watch/watch-straps.webp"
             alt="Apple Watch straps in different colors"
             width={760}
             height={430}
+            sizes="(min-width: 2000px) 850px, (min-width: 768px) calc((100vw - 360px) / 2), calc(100vw - 80px)"
             className="w-full h-auto mt-4 md:mt-6
                        transform-gpu transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)]
                        group-hover:scale-[1.05]"
@@ -101,10 +102,11 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="/Watch/watch-accessories.webp"
+            src="https://Thundermac-Images.b-cdn.net/watch/watch-accessories.webp"
             alt="Premium Apple Watch accessories"
             width={760}
             height={430}
+            sizes="(min-width: 2000px) 850px, (min-width: 768px) calc((100vw - 360px) / 2), calc(100vw - 80px)"
             className="w-full h-full mt-4 md:mt-6
                        transform-gpu transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)]
                        group-hover:scale-[1.05]"

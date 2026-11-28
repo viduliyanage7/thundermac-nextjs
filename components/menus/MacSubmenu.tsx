@@ -16,13 +16,13 @@ interface SubmenuItem {
 
 
 const Items: SubmenuItem[] = [
-  { src: "/macbook_air.svg", label: "MacBook Air",  width: 72, height: 30, path: "macbook-air" },
-  { src: "/macbook_pro.svg", label: "MacBook Pro",  width: 72, height: 32, path: "macbook-pro" },
-  { src: "/imac.svg",        label: "iMac",         width: 42, height: 50, path: "imac" },
-  { src: "/mac_mini.svg",    label: "Mac mini",     width: 18, height:  7, path: "mac-mini" },
-  { src: "/mac_studio.svg",  label: "Mac Studio",   width: 28, height: 14, path: "mac-studio" },
-  { src: "/displays.svg",    label: "Displays",     width: 90, height: 49, path: "displays" },
-  { src: "/accessories.svg", label: "Accessories",  width: 33, height: 34, path: "accessories" },
+  { src: "https://Thundermac-Images.b-cdn.net/mac/macbook_air.svg", label: "MacBook Air",  width: 72, height: 30, path: "macbook-air" },
+  { src: "https://Thundermac-Images.b-cdn.net/mac/macbook_pro.svg", label: "MacBook Pro",  width: 72, height: 32, path: "macbook-pro" },
+  { src: "https://Thundermac-Images.b-cdn.net/mac/imac.svg",        label: "iMac",         width: 42, height: 50, path: "imac" },
+  { src: "https://Thundermac-Images.b-cdn.net/mac/mac_mini.svg",    label: "Mac mini",     width: 18, height:  7, path: "mac-mini" },
+  { src: "https://Thundermac-Images.b-cdn.net/mac/mac_studio.svg",  label: "Mac Studio",   width: 28, height: 14, path: "mac-studio" },
+  { src: "https://Thundermac-Images.b-cdn.net/mac/displays.svg",    label: "Displays",     width: 90, height: 49, path: "displays" },
+  { src: "https://Thundermac-Images.b-cdn.net/mac/accessories.svg", label: "Accessories",  width: 33, height: 34, path: "accessories" },
 ];
 
 
@@ -45,7 +45,7 @@ export default function TvSubmenu() {
       <div className="overflow-x-auto px-10">
         <div className="flex gap-15 items-center justify-center w-max mx-auto">
           {Items.map((item, index) => {
-            const href = `/Mac/${item.path}`;
+            const href = `/mac/${item.path}`;
             const hrefLower = href.toLowerCase();
             const isSelected =
               current === hrefLower || current.startsWith(`${hrefLower}/`); // also highlight nested routes
