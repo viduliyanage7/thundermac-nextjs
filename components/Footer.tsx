@@ -53,7 +53,7 @@ export default function Footer() {
         {/* Company Info - 1.5x wider */}
         <div className="md:w-1/2 lg:w-[50%]">
           <Image
-            src="/logo.webp"
+            src="https://Thundermac-Images.b-cdn.net/logo.webp"
             alt="ThunderMac Logo"
             width={140}
             height={45}
