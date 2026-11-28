@@ -48,7 +48,7 @@ export default function TvSubmenu() {
         } absolute top-full left-0 right-0 md:z-45 bg-black py-4 text-white shadow-md`}
     >
       <div className="overflow-x-auto px-10">
-        <div className="mt-10 flex md:flex-wrap gap-20 items-center justify-center mx-auto max-w-[80%]">
+        <div className="mt-10 flex w-max gap-20 items-center md:mx-auto md:w-auto md:max-w-[80%] md:flex-wrap md:justify-center">
           {Items.map((item, index) => {
             const href = `/iPhone/${item.path}`;
             const hrefLower = href.toLowerCase();
