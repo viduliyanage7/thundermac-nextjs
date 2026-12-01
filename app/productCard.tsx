@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getDefaultCardPrices } from '@/lib/catalog-card-prices';
+import { getProductPath } from '@/lib/slug';
 import { getCardData, getProductCardRows } from './productCardDetails/ProductCardVariants';
 import ProductDetails from './productCardDetails/ProductDetails';
 
@@ -12,7 +13,7 @@ export default async function ProductCards({ products }: { products: { id: numbe
   ));
 
   return cards.map(({ id, data }) => (
-    <Link href={`/product/${id}`} key={id} className="group block">
+    <Link href={getProductPath(data?.product.name, id)} key={id} className="group block">
       <div className="relative h-full w-full overflow-hidden rounded-2xl bg-white p-4 pb-6 shadow motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-[1.015]">
         <div className="flex h-full flex-col items-start pl-0 pr-4">
           {data ? (
