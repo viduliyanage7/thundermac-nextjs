@@ -60,6 +60,8 @@ export const storefrontPages = {
   "/watch/bands": "Apple Watch Bands",
   "/watch": "Apple Watch Prices in Sri Lanka",
   "/watch/watch": "Apple Watch Series",
+  "/watch/watch-11": "Apple Watch Series 11",
+  "/watch/watch-12": "Apple Watch Series 12",
   "/watch/watch-se": "Apple Watch SE",
   "/watch/watch-ultra": "Apple Watch Ultra",
 } as const;

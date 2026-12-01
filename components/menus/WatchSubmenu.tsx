@@ -15,6 +15,8 @@ interface SubmenuItem {
 
 
 const Items: SubmenuItem[] = [
+  { src: "https://Thundermac-Images.b-cdn.net/watch/watch-10.svg",     label: "Apple Watch Series 12", width: 27, height: 56, path: "watch-12" },
+  // { src: "https://Thundermac-Images.b-cdn.net/watch/watch-10.svg",     label: "Apple Watch Series 11", width: 27, height: 56, path: "watch-11" },
   { src: "https://Thundermac-Images.b-cdn.net/watch/watch-10.svg",     label: "Apple Watch Series 10", width: 27, height: 56, path: "watch" },
   { src: "https://Thundermac-Images.b-cdn.net/watch/watch-ultra-2.svg",label: "Apple Watch Ultra 2",   width: 28, height: 56, path: "watch-ultra" },
   { src: "https://Thundermac-Images.b-cdn.net/watch/watch-se.svg",     label: "Apple Watch SE",        width: 25, height: 56, path: "watch-se" },
