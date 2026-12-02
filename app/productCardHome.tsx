@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { getProductPath } from '@/lib/slug';
 
 import type { getHomeCardOptions, HomeCardProduct } from './Home/card-options';
 
@@ -80,7 +81,7 @@ function ProductCard({ product, options, defaultPrice }: {
   }, [request, product.price]);
 
   return (
-    <Link href={`/product/${product.id}`} key={product.id} className="group flex w-full flex-col">
+    <Link href={getProductPath(product.name, product.id)} key={product.id} className="group flex w-full flex-col">
       <div className="relative bg-white rounded-3xl p-4 pb-6 w-full flex-1 cursor-pointer shadow transition transform-gpu will-change-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] hover:scale-[1.015] overflow-hidden flex flex-col justify-between">
         {/* product image */}
         <div className="flex flex-col items-center justify-between flex-1">

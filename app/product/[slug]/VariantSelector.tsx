@@ -160,7 +160,7 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
             Product: ${productName}
             ${formattedVariants}
         `;
-        const whatsappUrl = `https://wa.me/94765339172?text=${encodeURIComponent(message)}`;
+        const whatsappUrl = `https://wa.me/94778167474?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank');
 
         const res = await fetch("/api/checkout", {

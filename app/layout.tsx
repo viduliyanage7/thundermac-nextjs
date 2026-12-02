@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: "Thundermac",
   description: "One-Stop Destination for Premium Apple Products",
-  icons: {
-    icon: "/logo.png",
-  },
+  // icons: {
+  //   icon: "/logo.png",
+  // },
 };
 
 type BunnyFile = {
