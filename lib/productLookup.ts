@@ -1,6 +1,6 @@
 import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
-import { slugifyProductName } from './slug';
+import { getProductSlug, slugifyProductName, stripProductSlugSuffix } from './slug';
 
 type ProductIdentityRow = {
   id: number;
@@ -39,11 +39,11 @@ export async function resolveProductBySlug(
     return {
       id: row.id,
       name: row.name,
-      canonicalSlug: slugifyProductName(row.name) || String(row.id),
+      canonicalSlug: getProductSlug(row.name) || String(row.id),
     };
   }
 
-  const targetSlug = slugifyProductName(trimmed);
+  const targetSlug = stripProductSlugSuffix(slugifyProductName(trimmed));
   if (!targetSlug) return null;
 
   const [rows] = await pool.query<ProductIdentityRow[]>(
@@ -64,6 +64,6 @@ export async function resolveProductBySlug(
   return {
     id: match.id,
     name: match.name,
-    canonicalSlug: slugifyProductName(match.name) || String(match.id),
+    canonicalSlug: getProductSlug(match.name) || String(match.id),
   };
 }
