@@ -186,7 +186,7 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
             alert("Something went wrong.");
         }
     }
-const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
+const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}`;
     return (
         <>
             {/* <p className="text-xl font-semibold text-[#0071E3] mb-4 tracking-wider">
@@ -195,24 +195,26 @@ const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
                     : 'Select a variant to see price'}
             </p> */}
             {pre_order == false && (
-                <div>
-                    <div className='flex flex-col pl-3 mt-4 font-semi-bold text-[#6E6E73] leading-[15px] mb-4'>
-                        <p className='text-[15px] '>Original Price </p>
-                        <p className="mt-2 text-[16px] lg:text-[22px] line-through decoration-[#8F0000]">
-                            {price !== null
-                                ? `Rs ${fmt(Math.round((price * 1.03) / 1000) * 1000)}.00`
-                                : 'Select a variant to see price'}
-                        </p>
-
-                    </div>
-                    <div className='flex flex-col bg-[#EAF5FF] p-2 pl-3 text-[#0071E3] font-bold rounded-lg mb-4'>
-                        <p className='text-[15px] '>Special Cash Offer</p>
-                        <p className=" text-[16px] lg:text-[22px]">
-                            {price !== null
-                                ? `Rs ${fmt(Number(price))}.00`
-                                : 'Select a variant to see price'}
-                        </p>
-                    </div>
+                <div className="mt-4 mb-6">
+                    {price !== null && price > 0 ? (
+                        <>
+                            <p className="text-[13px] font-medium text-[#0071E3]">Cash price</p>
+                            <p className="mt-1 text-[28px] lg:text-[34px] font-semibold leading-tight tracking-[-0.02em] text-[#1D1D1F] tabular-nums">
+                                {fmt(Number(price))}
+                            </p>
+                            <p className="mt-1 text-[15px] text-[#86868B] tabular-nums">
+                                <span className="line-through decoration-[#86868B]/60">{fmt(Math.round((price * 1.03) / 1000) * 1000)}</span>
+                                <span className="ml-2 text-[#1D1D1F]">Save {fmt(Math.round((price * 1.03) / 1000) * 1000 - Number(price))}</span>
+                            </p>
+                        </>
+                    ) : (
+                        <>
+                            <p className="text-[13px] font-medium text-[#86868B]">Cash price</p>
+                            <p className="mt-1 text-[20px] font-medium text-[#86868B]">
+                                {price === null ? 'Select a variant to see price' : 'Not available'}
+                            </p>
+                        </>
+                    )}
                 </div>
             )}
 
@@ -236,11 +238,11 @@ const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
 
                     return (
                         <div key={group.attribute_name} className="mt-6">
-                            <p className="mb-5 font-medium text-[#6E6E73]">
+                            <p className="mb-3 text-[13px] font-medium text-[#86868B]">
                                 {isColorGroup ? 'Colour' : group.attribute_name}
                             </p>
 
-                            <div className={isColorGroup ? 'flex flex-wrap items-center gap-4' : 'grid gap-4'}>
+                            <div className={isColorGroup ? 'flex flex-wrap items-start gap-4' : 'grid gap-2.5'}>
                                 {variantItems.map((variant) => {
                                     const isSelected = selected === variant.name;
 
@@ -249,7 +251,7 @@ const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
                                             key={variant.name}
                                             role="button"
                                             tabIndex={0}
-                                            className="cursor-pointer"
+                                            className="cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
                                             onClick={() => handleVariantSelect(group.attribute_name, variant.name)}
                                             onKeyDown={(e) => {
                                                 if (e.key === 'Enter' || e.key === ' ') {
@@ -258,29 +260,25 @@ const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}.00`;
                                             }}
                                         >
                                             {variant.color ? (
-                                                <div className="flex flex-col items-center gap-1">
-                                                    <div className={`rounded-full ${isSelected ? 'ring-2 ring-[#0071E3] p-0.5' : ''}`}>
-                                                        <div
-                                                            className={`w-8 h-8 rounded-full ${isSelected ? 'bg-white p-0.5' : 'border border-gray-300'}`}
-                                                        >
-                                                            <div
-                                                                className="w-full h-full rounded-full"
-                                                                style={{ backgroundColor: variant.color || '#ccc' }}
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                    <span className="text-sm text-black mt-2 flex items-center">
+                                                <div className="flex flex-col items-center gap-1.5">
+                                                    <span className={`grid h-10 w-10 place-items-center rounded-full transition-shadow duration-200 ${isSelected ? 'ring-[1.5px] ring-[#1D1D1F]' : ''}`}>
+                                                        <span
+                                                            className="h-8 w-8 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.12),inset_0_-3px_6px_rgba(0,0,0,0.12)]"
+                                                            style={{ backgroundColor: variant.color || '#ccc' }}
+                                                        />
+                                                    </span>
+                                                    <span className={`text-[12px] ${isSelected ? 'text-[#1D1D1F] font-medium' : 'text-[#86868B]'}`}>
                                                         {variant.name}
                                                     </span>
                                                 </div>
                                             ) : (
                                                 <div
-                                                    className={`w-full rounded-lg p-3 ${isSelected
-                                                        ? 'border border-[#0071E3]'
-                                                        : 'border border-gray-300'
+                                                    className={`w-full rounded-2xl px-4 py-3.5 transition-colors duration-200 ${isSelected
+                                                        ? 'bg-[#1D1D1F] text-white'
+                                                        : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]'
                                                         }`}
                                                 >
-                                                    <span className={`text-sm ${isSelected ? 'text-[#0071E3]' : 'text-[#6E6E73]'} flex items-center`}>
+                                                    <span className="text-[14px] font-medium tracking-tight flex items-center">
                                                         {variant.name}
                                                     </span>
                                                 </div>
