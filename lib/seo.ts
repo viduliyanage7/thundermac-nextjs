@@ -28,6 +28,7 @@ export const storefrontPages = {
   "/iphone/iphone-15": "iPhone 15",
   "/iphone/iphone-16": "iPhone 16",
   "/iphone/iphone-16-e": "iPhone 16e",
+  "/iphone/iphone-17-e": "iPhone 17e",
   "/iphone/iphone-16-pro": "iPhone 16 Pro",
   "/iphone/iphone-17": "iPhone 17",
   "/iphone/iphone-17-pro": "iPhone 17 Pro",
