@@ -16,9 +16,9 @@ export default function MacPage() {
             </div>
 
 
-            <div className='h-[100vh]'>
+            {/* <div className='h-[100vh]'>
                 <InteractiveVideo />
-            </div>
+            </div> */}
 
             <IPhonePage />
             <IPhoneEssentials />

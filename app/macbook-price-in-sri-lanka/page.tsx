@@ -78,9 +78,9 @@ export default async function MacPage() {
 
 
 
-      <div className='h-[100vh]'>
+      {/* <div className='h-[100vh]'>
         <InteractiveVideo />
-      </div>
+      </div> */}
 
       <div className="mt-10 pl-4 pr-4 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
         <ProductCards products={rows} />
