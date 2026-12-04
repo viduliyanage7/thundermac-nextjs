@@ -45,14 +45,14 @@ export default function IPhoneEssentials() {
           </p>
 
           <div className="flex items-center justify-center mt-4 mb-8 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="https://Thundermac-Images.b-cdn.net/iphone/pre-owned/iphone-refurbished">
+            <Link href="/pre-owned/iphone-refurbished">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
           </div>
 
           <Image
-            src="/pre-owned copy.webp"
+            src="https://Thundermac-Images.b-cdn.net/iphone/pre-owned%20copy.webp"
             alt="Pre-Owned iPhones"
             width={760}
             height={430}
@@ -89,14 +89,14 @@ export default function IPhoneEssentials() {
           </p>
 
           <div className="flex items-center justify-center mt-4 mb-8 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="https://Thundermac-Images.b-cdn.net/iphone/iphone-accessories">
+            <Link href="/accessories/iphone-accessories">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
           </div>
 
           <Image
-            src="/iphone-accessories.webp" 
+            src="https://Thundermac-Images.b-cdn.net/iphone/iphone-accessories.webp" 
             alt="iPhone Accessories"
             width={760}
             height={430}
