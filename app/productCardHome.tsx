@@ -133,7 +133,7 @@ function ProductCard({ product, options, defaultPrice }: {
             alt={product.name}
             width={300}
             height={300}
-            className="h-[78%] w-auto object-contain drop-shadow-[0_18px_22px_rgba(0,0,0,0.14)] transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.03]"
+            className="h-[78%] w-auto object-contain mix-blend-multiply drop-shadow-[0_18px_22px_rgba(0,0,0,0.14)] transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.03]"
           />
         </div>
 
