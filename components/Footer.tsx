@@ -99,12 +99,12 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/iphone" className="hover:text-white transition">
+              <Link href="/iphone-price-in-sri-lanka" className="hover:text-white transition">
                 iPhone Price in Sri Lanka
               </Link>
             </li>
             <li>
-              <Link href="/mac" className="hover:text-white transition">
+              <Link href="/macbook-price-in-sri-lanka" className="hover:text-white transition">
                 MacBook Price in Sri Lanka
               </Link>
             </li>
