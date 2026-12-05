@@ -127,13 +127,13 @@ function ProductCard({ product, options, defaultPrice }: {
     >
       <div className="relative flex w-full flex-1 flex-col overflow-hidden rounded-[28px] bg-white p-3 ring-1 ring-black/[0.04] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] transition-shadow duration-500 group-hover:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_48px_-20px_rgba(0,0,0,0.22)]">
         {/* Image stage */}
-        <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-b from-[#F5F5F7] to-[#FBFBFD]">
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[20px] bg-white">
           <Image
             src={`https://web.thundermac.com/img/${imageToShow}`}
             alt={product.name}
             width={300}
             height={300}
-            className="h-[78%] w-auto object-contain mix-blend-multiply drop-shadow-[0_18px_22px_rgba(0,0,0,0.14)] transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.03]"
+            className="h-[78%] w-auto object-contain mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.03]"
           />
         </div>
 
