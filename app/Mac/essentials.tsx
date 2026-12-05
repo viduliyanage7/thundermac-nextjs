@@ -21,7 +21,7 @@ export default function MacEssentials() {
 
         {/* Pre-Owned Mac */}
         <div
-          className="group relative bg-white flex flex-col justify-evenly pt-10 px-4 md:px-10 text-center items-center
+          className="group relative bg-white flex flex-col justify-start pt-10 px-4 md:px-10 text-center items-center
                      rounded-3xl min-h-[320px] md:max-h-[100%] overflow-hidden
                      transform-gpu will-change-transform
                      transition duration-700 ease-[cubic-bezier(.19,1,.22,1)]
@@ -37,27 +37,27 @@ export default function MacEssentials() {
                        before:transition-transform before:duration-1000 before:ease-out"
           />
 
-          <p className="text-[24px] md:text-[31px] font-bold transition-transform duration-500 group-hover:-translate-y-0.5">
+          <p className="text-[24px] md:text-[31px] font-bold transition-transform duration-500 group-hover:-translate-y-0.5 mb-3">
             Pre-Owned Mac
           </p>
           <p className="text-[17px] transition-transform duration-500 group-hover:-translate-y-0.5">
             Save big with pre-owned Macs.
           </p>
 
-          <div className="flex items-center justify-center mt-6 md:mt-4 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="/pre-owned/mac-refurbished">
+          <div className="flex items-center justify-center mt-4 mb-8 transition-transform duration-500 group-hover:-translate-y-0.5">
+            <Link href="https://Thundermac-Images.b-cdn.net/mac/mac_refurbished.webp">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
           </div>
 
           <Image
-            src="https://Thundermac-Images.b-cdn.net/mac/mac-banner.webp"
+            src="/mac_refurbished.webp"
             alt="Pre-Owned Macs"
             width={760}
             height={430}
             sizes="(min-width: 2000px) 850px, (min-width: 768px) calc((100vw - 360px) / 2), calc(100vw - 80px)"
-            className="w-full h-full mt-4 md:mt-6
+            className="w-full aspect-[760/430] object-cover object-[center_80%] mt-auto
                        transform-gpu transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)]
                        group-hover:scale-[1.05]"
           />
@@ -65,7 +65,7 @@ export default function MacEssentials() {
 
         {/* Mac Accessories */}
         <div
-          className="group relative bg-white flex flex-col justify-evenly pt-10 px-4 md:px-10 text-center items-center
+          className="group relative bg-white flex flex-col justify-start pt-10 px-4 md:px-10 text-center items-center
                      rounded-3xl min-h-[320px] md:max-h-[100%] overflow-hidden
                      transform-gpu will-change-transform
                      transition duration-700 ease-[cubic-bezier(.19,1,.22,1)]
@@ -101,7 +101,7 @@ export default function MacEssentials() {
             width={760}
             height={430}
             sizes="(min-width: 2000px) 850px, (min-width: 768px) calc((100vw - 360px) / 2), calc(100vw - 80px)"
-            className="w-full h-full mt-4 md:mt-6
+            className="w-full aspect-[760/430] object-cover object-[center_80%] mt-auto
                        transform-gpu transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)]
                        group-hover:scale-[1.05]"
           />

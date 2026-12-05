@@ -14,16 +14,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/iphone-price-in-sri-lanka/:path*',
-        destination: '/iphone/:path*',
-        permanent: true,
-      },
-      {
-        source: '/macbook-price-in-sri-lanka/:path*',
-        destination: '/mac/:path*',
-        permanent: true,
-      },
-      {
         source: '/:path*',
         has: [{ type: 'host', value: 'www\\.thundermac\\.com' }],
         destination: `${siteOrigin}/:path*`,

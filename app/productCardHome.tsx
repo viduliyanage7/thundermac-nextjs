@@ -80,189 +80,128 @@ function ProductCard({ product, options, defaultPrice }: {
     return () => controller.abort();
   }, [request, product.price]);
 
+  const formatRs = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}`;
+  const hasPrice = price !== null && price > 0;
+  const originalPrice = hasPrice ? Math.ceil((Number(price) * 1.03) / 1000) * 1000 : 0;
+
+  const chipGroup = (
+    label: string,
+    variants: string[],
+    selected: string,
+    onSelect: (v: string) => void,
+  ) =>
+    variants.length > 0 && (
+      <div>
+        <p className="mb-1.5 text-[12px] font-medium text-[#86868B]">{label}</p>
+        <div className="flex flex-wrap gap-1.5">
+          {variants.map(variant => {
+            const isSelected = selected === variant;
+            return (
+              <button
+                type="button"
+                key={variant}
+                aria-pressed={isSelected}
+                onClick={e => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSelect(variant);
+                }}
+                className={`h-8 min-w-[52px] rounded-full px-3 text-[12px] font-medium tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 ${isSelected
+                  ? 'bg-[#1D1D1F] text-white'
+                  : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]'
+                  }`}
+              >
+                {variant}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+
   return (
-    <Link href={getProductPath(product.name, product.id)} key={product.id} className="group flex w-full flex-col">
-      <div className="relative bg-white rounded-3xl p-4 pb-6 w-full flex-1 cursor-pointer shadow transition transform-gpu will-change-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] hover:scale-[1.015] overflow-hidden flex flex-col justify-between">
-        {/* product image */}
-        <div className="flex flex-col items-center justify-between flex-1">
+    <Link
+      href={getProductPath(product.name, product.id)}
+      key={product.id}
+      className="group flex w-full flex-col rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-4"
+    >
+      <div className="relative flex w-full flex-1 flex-col overflow-hidden rounded-[28px] bg-white p-3 ring-1 ring-black/[0.04] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] transition-shadow duration-500 group-hover:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_48px_-20px_rgba(0,0,0,0.22)]">
+        {/* Image stage */}
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[20px] bg-white">
           <Image
             src={`https://web.thundermac.com/img/${imageToShow}`}
-            alt="product_img"
+            alt={product.name}
             width={300}
             height={300}
-            className="object-contain"
+            className="h-[78%] w-auto object-contain mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(.19,1,.22,1)] motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.03]"
           />
+        </div>
 
-          <div className="pl-0 pr-4 flex flex-col h-full items-start w-full">
-            <p className="mt-5 text-[20px] font-medium text-[#1D1D1F] h-[50px] overflow-hidden text-ellipsis leading-[1.2] line-clamp-2">
-              {product.name}
-            </p>
+        <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
+          <h3 className="line-clamp-2 min-h-[2.4em] text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#1D1D1F]">
+            {product.name}
+          </h3>
 
-            {/* Price sections */}
-            <div className="flex flex-col bg-[#EAF5FF] p-2 pl-3 text-[#0071E3] font-bold rounded-lg mt-4">
-              <p className="text-[15px]">Special Cash Offer</p>
-              <p className="text-[15px] lg:text-[22px]">
-                {price !== null
-                  ? price > 0
-                    ? `Rs ${Number(price).toLocaleString('en-US')}.00`
-                    : 'Not Available'
-                  : 'Select a variant to see price'}
-              </p>
-            </div>
+          {/* Price */}
+          <div className="mt-3 min-h-[64px]">
+            {hasPrice ? (
+              <>
+                <p className="text-[12px] font-medium text-[#0071E3]">Cash price</p>
+                <p className="mt-0.5 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[#1D1D1F] tabular-nums">
+                  {formatRs(price!)}
+                </p>
+                <p className="mt-0.5 text-[13px] text-[#86868B] tabular-nums">
+                  <span className="line-through decoration-[#86868B]/60">{formatRs(originalPrice)}</span>
+                  <span className="ml-2 text-[#1D1D1F]">Save {formatRs(originalPrice - price!)}</span>
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-[12px] font-medium text-[#86868B]">Cash price</p>
+                <p className="mt-0.5 text-[17px] font-medium text-[#86868B]">Not available</p>
+              </>
+            )}
+          </div>
 
-            <div className="flex flex-col pl-3 mt-4 font-semi-bold text-[#6E6E73] leading-[15px] mb-4">
-              <p className="text-[15px]">Original Price</p>
-              <p className="mt-2 text-[15px] lg:text-[22px]">
-                {price !== null
-                  ? price > 0
-                    ? `Rs ${(Math.ceil((Number(price) * 1.03) / 1000) * 1000).toLocaleString('en-US')}.00`
-                    : 'Not Available'
-                  : 'Select a variant to see price'}
-              </p>
-            </div>
+          <div className="my-4 h-px w-full bg-[#E8E8ED]" />
 
-            {/* Variant selectors */}
-            <div className="w-full mt-auto space-y-4">
-              {/* Colors */}
-              {colors.length > 1 && (
-                <div>
-                  <p className="text-sm font-medium mb-2">Color</p>
-                  <div className="flex flex-wrap gap-2">
-                    {colors.slice(0, 4).map((color, idx) => {
-                      const isSelected = selectedColor === color;
-                      return (
-                        <div
-                          key={idx}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setSelectedColor(color);
-                          }}
-                          title={color}
-                        >
-                          <div className={`rounded-full ${isSelected ? 'ring-2 ring-[#0071E3] p-0.5' : ''}`}>
-                            <div
-                              className={`w-5 h-5 md:w-7 md:h-7 rounded-full ${isSelected ? 'bg-white p-0.5' : 'border border-gray-300'}`}
-                            >
-                              <div
-                                className="w-full h-full rounded-full"
-                                style={{ backgroundColor: color }}
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+          {/* Variant selectors */}
+          <div className="mt-auto w-full space-y-3.5">
+            {colors.length > 1 && (
+              <div>
+                <p className="mb-1.5 text-[12px] font-medium text-[#86868B]">Color</p>
+                <div className="flex flex-wrap gap-2">
+                  {colors.slice(0, 4).map(color => {
+                    const isSelected = selectedColor === color;
+                    return (
+                      <button
+                        type="button"
+                        key={color}
+                        title={color}
+                        aria-label={color}
+                        aria-pressed={isSelected}
+                        onClick={e => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setSelectedColor(color);
+                        }}
+                        className={`grid h-7 w-7 place-items-center rounded-full transition-shadow duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${isSelected ? 'ring-[1.5px] ring-[#1D1D1F]' : ''}`}
+                      >
+                        <span
+                          className="h-5 w-5 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.12),inset_0_-3px_6px_rgba(0,0,0,0.12)]"
+                          style={{ backgroundColor: color }}
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
-              )}
+              </div>
+            )}
 
-              {/* Connectivity */}
-              {sortedConnectivityVariants.length > 0 && (
-                <div>
-                  <p className="text-sm font-medium mb-2">Connectivity</p>
-                  <div className="flex flex-wrap gap-2">
-                    {sortedConnectivityVariants.map((variant, idx) => {
-                      const isSelected = selectedConnectivity === variant;
-                      return (
-                        <div
-                          key={idx}
-                          className={`px-2 py-1 border rounded text-sm bg-white ${isSelected
-                            ? 'border-2 border-[#0071E3] text-[#0071E3] font-medium'
-                            : 'text-gray-700 border-gray-300'
-                            }`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setSelectedConnectivity(variant);
-                          }}
-                        >
-                          {variant}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-              {/* Memory */}
-              {sortedMemoryVariants.length > 0 && (
-                <div>
-                  <p className="text-sm font-medium mb-2">Memory</p>
-                  <div className="flex flex-wrap gap-2">
-                    {sortedMemoryVariants.map((variant, idx) => {
-                      const isSelected = selectedMemory === variant;
-                      return (
-                        <div
-                          key={idx}
-                          className={`px-2 py-1 border rounded text-sm bg-white ${isSelected
-                            ? 'border-2 border-[#0071E3] text-[#0071E3] font-medium'
-                            : 'text-gray-700 border-gray-300'
-                            }`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setSelectedMemory(variant);
-                          }}
-                        >
-                          {variant}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Storage */}
-              {sortedStorageVariants.length > 0 && (
-                <div>
-                  <p className="text-sm font-medium">Storage</p>
-                  <div className="flex flex-wrap gap-2">
-                    {sortedStorageVariants.map((variant, idx) => {
-                      const isSelected = selectedStorage === variant;
-                      return (
-                        <div
-                          key={idx}
-                          className={`px-2 py-1 border rounded text-sm bg-white ${isSelected
-                            ? 'border-2 border-[#0071E3] text-[#0071E3] font-medium'
-                            : 'text-gray-700 border-gray-300'
-                            }`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setSelectedStorage(variant);
-                          }}
-                        >
-                          {variant}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-              {/* Case Size */}
-              {sortedCaseSizeVariants.length > 0 && (
-                <div>
-                  <p className="text-sm font-medium">Case Size</p>
-                  <div className="flex flex-wrap gap-2">
-                    {sortedCaseSizeVariants.map((variant, idx) => {
-                      const isSelected = selectedCaseSize === variant;
-                      return (
-                        <div
-                          key={idx}
-                          className={`px-2 py-1 border rounded text-sm bg-white ${isSelected
-                            ? 'border-2 border-[#0071E3] text-[#0071E3] font-medium'
-                            : 'text-gray-700 border-gray-300'
-                            }`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setSelectedCaseSize(variant);
-                          }}
-                        >
-                          {variant}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-            </div>
+            {chipGroup('Connectivity', sortedConnectivityVariants, selectedConnectivity, setSelectedConnectivity)}
+            {chipGroup('Memory', sortedMemoryVariants, selectedMemory, setSelectedMemory)}
+            {chipGroup('Storage', sortedStorageVariants, selectedStorage, setSelectedStorage)}
+            {chipGroup('Case size', sortedCaseSizeVariants, selectedCaseSize, setSelectedCaseSize)}
           </div>
         </div>
       </div>
