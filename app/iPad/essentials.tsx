@@ -52,7 +52,7 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="https://Thundermac-Images.b-cdn.net/ipad/preowned-ipads.webp"
+            src="/ipad_refurbished.webp"
             alt="Pre-Owned iPads"
             width={760}
             height={430}

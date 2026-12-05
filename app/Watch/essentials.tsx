@@ -56,7 +56,7 @@ export default function Essentials() {
           </div>
 
           <Image
-            src="https://Thundermac-Images.b-cdn.net/watch/watch-straps.webp"
+            src="/watch_essentials.webp"
             alt="Apple Watch straps in different colors"
             width={760}
             height={430}
