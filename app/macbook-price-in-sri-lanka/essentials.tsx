@@ -45,7 +45,7 @@ export default function MacEssentials() {
           </p>
 
           <div className="flex items-center justify-center mt-4 mb-8 transition-transform duration-500 group-hover:-translate-y-0.5">
-            <Link href="/pre-owned/mac-refurbished">
+            <Link href="https://Thundermac-Images.b-cdn.net/mac/mac_refurbished.webp">
               <p className="text-[#0066CC] text-[14px] md:text-[18px] text-center">Shop Now</p>
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
