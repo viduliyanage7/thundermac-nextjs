@@ -150,7 +150,7 @@ export default function HomeCarousel() {
 
       {videos.length > 1 && (
         <>
-          <button
+          {/* <button
             onClick={prev}
             aria-label="Previous video"
             className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-sm flex items-center justify-center text-white transition-all hover:scale-110"
@@ -167,7 +167,7 @@ export default function HomeCarousel() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-5 h-5">
               <polyline points="9 18 15 12 9 6" />
             </svg>
-          </button>
+          </button> */}
 
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
             {videos.map((_, idx) => (
@@ -184,9 +184,9 @@ export default function HomeCarousel() {
             ))}
           </div>
 
-          <div className="absolute bottom-6 right-6 z-20 text-white/50 text-xs tabular-nums">
+          {/* <div className="absolute bottom-6 right-6 z-20 text-white/50 text-xs tabular-nums">
             {current + 1} / {videos.length}
-          </div>
+          </div> */}
         </>
       )}
     </section>
