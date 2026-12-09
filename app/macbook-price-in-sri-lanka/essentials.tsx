@@ -50,9 +50,9 @@ export default function MacEssentials() {
             </Link>
             <ChevronRightIcon className="w-4 h-4 md:w-5 md:h-5 ml-2 text-[#0066CC]" />
           </div>
-
++
           <Image
-            src="/mac_refurbished.webp"
+            src="https://Thundermac-Images.b-cdn.net/mac/mac_refurbished.webp"
             alt="Pre-Owned Macs"
             width={760}
             height={430}
