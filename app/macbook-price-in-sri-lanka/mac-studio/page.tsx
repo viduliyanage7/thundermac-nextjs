@@ -4,6 +4,7 @@ import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
 import Essentials from '../essentials';
 import ProductCards from '@/app/productCard';
+import { storefrontMetadata } from '@/lib/seo';
 
 type DataRow = {
   id: number;
@@ -16,6 +17,9 @@ type DataRow = {
   Memory_variants: string | null;
   case_size_variants: string | null;
 } & RowDataPacket;
+
+// Same products as /mac/mac-studio, so point search engines there.
+export const metadata = storefrontMetadata("/mac/mac-studio");
 
 export default async function iPadPage() {
   const [rows] = await pool.query<DataRow[]>(`
@@ -33,7 +37,7 @@ ORDER BY p.sort_order;
     <div>
       <div className="md:p-0 max-w-[2000px] mx-auto mt-[200px] md:mt-[0px]">
         <div className="max-w-[1400px] w-full mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-4 mb-0 pb-7 lg:pt-20 items-center">
-          <p className="md:text-[57px] font-bold text-left text-[37px]">Mac Studio</p>
+          <h1 className="md:text-[57px] font-bold text-left text-[37px]">Mac Studio</h1>
         </div>
 
         <div className="pl-6 pr-6 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">

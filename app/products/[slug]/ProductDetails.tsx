@@ -166,7 +166,7 @@ export default function ProductDetails({ product, variantGroups }: Props) {
 
       {/* Product Info Section */}
       <div>
-        <p className="text-[25px] font-normal mb-2">{product.name}</p>
+        <h1 className="text-[25px] font-normal mb-2">{product.name}</h1>
         <VariantSelector
           setMainImage={setMainImage}
           setImages={updateImages}

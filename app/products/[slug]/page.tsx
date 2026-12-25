@@ -10,6 +10,10 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { cache } from 'react';
 import { siteOrigin } from '@/lib/seo';
+import { draftToPlainText, truncateAtWord } from '@/lib/draft';
+import { getDefaultCardPrices } from '@/lib/catalog-card-prices';
+import JsonLd from '@/components/seo/JsonLd';
+import Breadcrumbs, { crumbsForPath } from '@/components/seo/Breadcrumbs';
 import { resolveProductBySlug } from '@/lib/productLookup';
 
 type ProductRow = {
@@ -22,6 +26,7 @@ type ProductRow = {
   main_image: string;
   attribute_name: string;
   attribute_type: number;
+  sub_images?: string;
   variants: string | null;
   colours: string | null;
   upsellProIds: string | null;
@@ -32,11 +37,24 @@ type VariantGroup = {
   attribute_name: string;
   variants: string;
 };
+type ProductFactsRow = {
+  brand: string | null;
+  category: string | null;
+  pre_owned: number;
+} & RowDataPacket;
 type ProductPageProps = { params: Promise<{ slug: string }> };
+
+const retiredProducts: Record<string, string> = {
+  'iphone-15': '/iphone/iphone-15',
+  'iphone-15-price-in-sri-lanka': '/iphone/iphone-15',
+};
 
 const getProductRows = cache(async (slug: string) => {
   const resolved = await resolveProductBySlug(slug);
   if (!resolved) {
+    // Retired product URLs that still appear in search results.
+    const moved = retiredProducts[slug];
+    if (moved) permanentRedirect(moved);
     notFound();
   }
 
@@ -133,41 +151,56 @@ ORDER BY
   return { rows, canonicalSlug: resolved.canonicalSlug };
 });
 
-function stripHtml(text?: string | null): string {
-  if (!text) return '';
-  return text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const imageUrl = (file: string) => `https://web.thundermac.com/img/${encodeURIComponent(file)}`;
+
+/** "{name} Price in Sri Lanka | Thundermac", dropping parts that would make it too long. */
+function productTitle(name: string): string {
+  const priced = `${name.trim()} Price in Sri Lanka`;
+  const branded = `${priced} | Thundermac`;
+  if (branded.length <= 60) return branded;
+  return priced.length <= 60 ? priced : name.trim();
+}
+
+function productDescription(product: ProductRow): string {
+  const text =
+    draftToPlainText(product.short_description) || draftToPlainText(product.description);
+  const name = product.name.trim();
+  return text
+    ? truncateAtWord(text.startsWith(name) ? text : `${name}: ${text}`)
+    : `View the price, options and availability for ${name} at Thundermac in Sri Lanka.`;
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const { rows, canonicalSlug } = await getProductRows(slug);
   const product = rows[0];
-  const cleanShortDesc = stripHtml(product.short_description);
-  const description = cleanShortDesc
-    ? cleanShortDesc.slice(0, 160)
-    : `View the price, options and availability for ${product.name} at Thundermac in Sri Lanka.`;
+  const title = productTitle(product.name);
+  const description = productDescription(product);
   const canonicalUrl = new URL(`/products/${canonicalSlug}`, siteOrigin);
-  const ogImage = product.main_image
-    ? `https://web.thundermac.com/img/${product.main_image}`
+  const images = product.main_image
+    ? [{ url: imageUrl(product.main_image), alt: product.name }]
     : undefined;
 
   return {
-    title: `${product.name} | Thundermac`,
+    title,
     description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${product.name} | Thundermac`,
+      title,
       description,
       url: canonicalUrl.href,
-      ...(ogImage ? { images: [{ url: ogImage, alt: product.name }] } : {}),
+      siteName: 'Thundermac',
+      type: 'website',
+      images,
     },
+    twitter: { card: 'summary_large_image', title, description, images },
     robots: Number(product.published) === 1 ? undefined : { index: false },
   };
 }
 
 async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const { rows } = await getProductRows(slug);
+  const { rows, canonicalSlug } = await getProductRows(slug);
   const rawProduct = rows[0];
   const product = {
     ...rawProduct,
@@ -212,8 +245,68 @@ async function ProductPage({ params }: ProductPageProps) {
     upsellProducts = upsellRows;
   }
 
+  const [factRows] = await pool.query<ProductFactsRow[]>(
+    `
+      SELECT
+        (SELECT b.name FROM brand b WHERE b.id = p.brand_id) AS brand,
+        (
+          SELECT c.name FROM ProductCategories pc
+          JOIN category c ON c.id = pc.category_id
+          WHERE pc.product_id = p.id AND c.name <> 'pre-owned'
+          LIMIT 1
+        ) AS category,
+        EXISTS (
+          SELECT 1 FROM ProductCategories pc
+          JOIN category c ON c.id = pc.category_id
+          WHERE pc.product_id = p.id AND c.name = 'pre-owned'
+        ) AS pre_owned
+      FROM products p WHERE p.id = ?
+    `,
+    [rawProduct.id]
+  );
+  const facts = factRows[0];
+
+  // The price shoppers see is the one for the preselected variant, so publish that one.
+  const defaultVariants = variantGroups
+    .filter(group => group.variants && !group.variants.includes('#'))
+    .map(group => group.variants.split(',')[0].split(':')[0]);
+  const variantPrices = await getDefaultCardPrices([
+    { productId: rawProduct.id, variants: defaultVariants },
+  ]);
+  const price = Number(variantPrices.get(rawProduct.id) ?? product.price);
+  const url = new URL(`/products/${canonicalSlug}`, siteOrigin).href;
+  const images = [rawProduct.main_image, ...(rawProduct.sub_images?.split(',') ?? [])]
+    .filter(Boolean)
+    .map(imageUrl);
+  // Pre-order pages show no price, and Google rejects a Product without an offer.
+  const productSchema = !rawProduct.pre_order && price > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name.trim(),
+    description: productDescription(rawProduct),
+    ...(images.length ? { image: images } : {}),
+    ...(facts?.brand ? { brand: { '@type': 'Brand', name: facts.brand.trim() } } : {}),
+    offers: {
+      '@type': 'Offer',
+      url,
+      priceCurrency: 'LKR',
+      price,
+      availability: `https://schema.org/${Number(rawProduct.inventory) > 0 ? 'InStock' : 'OutOfStock'}`,
+      ...(facts?.pre_owned ? { itemCondition: 'https://schema.org/UsedCondition' } : {}),
+    },
+  } : null;
+  const section = facts?.category?.toLowerCase();
+
   return (
     <div className="p-3 md:p-20 2xl:pl-[10%] 2xl:pr-[10%] grid grid-cols-1 md:grid-cols-4 gap-10">
+      {productSchema && <JsonLd data={productSchema} />}
+      <Breadcrumbs
+        crumbs={[
+          ...crumbsForPath(section ? `/${section}` : '/'),
+          { name: product.name.trim(), path: `/products/${canonicalSlug}` },
+        ]}
+      />
+
       {/* ProductDetails – 75% */}
       <div className="md:col-span-3">
         <ProductDetails product={product} variantGroups={variantGroups} />

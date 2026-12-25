@@ -33,7 +33,7 @@ const Items: SubmenuItem[] = [
 
 
 export default function TvSubmenu() {
-  const pathname = usePathname(); // e.g. "/TV-Home/homepod"
+  const pathname = usePathname(); // e.g. "/tv-home/homepod"
   const current = pathname?.replace(/\/+$/, '').toLowerCase() ?? '';
   const [isVisible, setIsVisible] = useState(false);
 

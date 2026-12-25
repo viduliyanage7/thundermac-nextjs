@@ -4,6 +4,7 @@ import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
 import Essentials from '../essentials';
 import ProductCards from '@/app/productCard';
+import { storefrontMetadata } from '@/lib/seo';
 
 type DataRow = {
   id: number;
@@ -16,6 +17,9 @@ type DataRow = {
   Memory_variants: string | null;
     case_size_variants: string | null;
 } & RowDataPacket;
+
+// Same products as /iphone/iphone-15, so point search engines there.
+export const metadata = storefrontMetadata("/iphone/iphone-15");
 
 export default async function iPadPage() {
     const [rows] = await pool.query<DataRow[]>(`
@@ -32,7 +36,7 @@ export default async function iPadPage() {
     return (
        <div className="md:p-0 max-w-[2000px] mx-auto mt-[220px] md:mt-[0px]">
             <div className="max-w-[1400px] w-full mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-4 mb-0 pb-7 lg:pt-20 items-center">
-                <p className="md:text-[57px] font-bold text-left text-[37px]">iPhone 15</p>
+                <h1 className="md:text-[57px] font-bold text-left text-[37px]">iPhone 15</h1>
             </div>
 
             <div className="pl-4 pr-4 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
