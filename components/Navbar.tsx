@@ -15,14 +15,14 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 
 
-const MacSubmenu = dynamic(() => import('./menus/MacSubmenu'), { ssr: false });
-const IphoneSubmenu = dynamic(() => import('./menus/iPhoneSubmenu'), { ssr: false });
-const IpadSubmenu = dynamic(() => import('./menus/iPadSubmenu'), { ssr: false });
-const WatchSubmenu = dynamic(() => import('./menus/WatchSubmenu'), { ssr: false });
-const AirPodsSubmenu = dynamic(() => import('./menus/AirPodsSubmenu'), { ssr: false });
-const TVSubmenu = dynamic(() => import('./menus/TvSubmenu'), { ssr: false });
-const AccessoriesSubmenu = dynamic(() => import('./menus/AccessoriesSubmenu'), { ssr: false });
-const RefurbishedSubmenu = dynamic(() => import('./menus/RefurbishedSubmenu'), { ssr: false });
+const MacSubmenu = dynamic(() => import('./menus/MacSubmenu'));
+const IphoneSubmenu = dynamic(() => import('./menus/iPhoneSubmenu'));
+const IpadSubmenu = dynamic(() => import('./menus/iPadSubmenu'));
+const WatchSubmenu = dynamic(() => import('./menus/WatchSubmenu'));
+const AirPodsSubmenu = dynamic(() => import('./menus/AirPodsSubmenu'));
+const TVSubmenu = dynamic(() => import('./menus/TvSubmenu'));
+const AccessoriesSubmenu = dynamic(() => import('./menus/AccessoriesSubmenu'));
+const RefurbishedSubmenu = dynamic(() => import('./menus/RefurbishedSubmenu'));
 
 export default function Navbar() {
   const pathname = usePathname();

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Bag, WhatsappLogoIcon } from '@phosphor-icons/react';
 import { useRouter } from "next/navigation";
+import { pickDefault, type DefaultSelection } from '@/lib/default-variant';
 
 type VariantItem = {
     name: string;
@@ -24,9 +25,10 @@ type Props = {
     inventory: number;
     pre_order: boolean;
     productName: string;
+    selection?: DefaultSelection;
 };
 
-export default function VariantSelector({ variantGroups, price: initialPrice, id, setImages, pre_order, inventory, productName }: Props) {
+export default function VariantSelector({ variantGroups, price: initialPrice, id, setImages, pre_order, inventory, productName, selection }: Props) {
     const [selectedVariants, setSelectedVariants] = useState<{ [key: string]: string }>({});
     const [price, setPrice] = useState<number | null>(initialPrice);
     // const [variantPrices, setVariantPrices] = useState<{ [key: string]: number }>({});
@@ -77,7 +79,12 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
         let initialColor: string | null = null;
 
         variantGroups.forEach(group => {
-            const firstVariantString = group.variants?.split(',')[0];
+            const variantStrings = group.variants?.split(',') ?? [];
+            const defaultName = group.variants?.includes('#')
+                ? undefined
+                : pickDefault(variantStrings.map(item => item.split(':')[0]), selection);
+            const firstVariantString =
+                variantStrings.find(item => item.split(':')[0] === defaultName) ?? variantStrings[0];
             if (firstVariantString) {
                 const [name] = firstVariantString.split(':');
                 initialSelection[group.attribute_name] = name;
@@ -93,7 +100,7 @@ export default function VariantSelector({ variantGroups, price: initialPrice, id
         if (initialColor) {
             handleGetImagesForColour(initialColor);
         }
-    }, [variantGroups, handleGetImagesForColour]);
+    }, [variantGroups, selection, handleGetImagesForColour]);
 
     const priceVariants = variantGroups
         .filter(group => !group.variants.includes('#'))
@@ -211,11 +218,15 @@ const fmt = (n: number) => `Rs ${Number(n).toLocaleString('en-US')}`;
                         <>
                             <p className="text-[13px] font-medium text-[#86868B]">Cash price</p>
                             <p className="mt-1 text-[20px] font-medium text-[#86868B]">
-                                {price === null ? 'Select a variant to see price' : 'Not available'}
+                                {price === null ? 'Select a variant to see price' : 'Contact us for price'}
                             </p>
                         </>
                     )}
                 </div>
+            )}
+
+            {pre_order == true && (
+                <p className="mt-4 mb-6 text-[20px] font-medium text-[#1D1D1F]">Contact us for price</p>
             )}
 
             <hr className="text-[#d6d6d6]" />

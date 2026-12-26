@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import type { RowDataPacket } from 'mysql2';
 import pool from '@/lib/db';
-import { siteOrigin, storefrontPages } from '@/lib/seo';
+import { siteOrigin, sitemapPaths } from '@/lib/seo';
 import { getProductPath } from '@/lib/slug';
 
 export const revalidate = 3600;
@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   return [
-    ...Object.keys(storefrontPages).map((path) => ({ url: new URL(path, siteOrigin).href })),
+    ...sitemapPaths.map((path) => ({ url: new URL(path, siteOrigin).href })),
     ...productUrls.map((url) => ({ url })),
   ];
 }

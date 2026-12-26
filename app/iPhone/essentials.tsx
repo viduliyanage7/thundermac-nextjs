@@ -8,7 +8,7 @@ export default function IPhoneEssentials() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between mt-20">
         <p className="text-[30px] md:text-[37px] font-bold mb-4 md:mb-0">iPhone essentials.</p>
-        <Link href="/iphone/accessories">
+        <Link href="/iphone/iphone-accessories">
           <div className="flex items-center">
             <p className="text-[#0066CC] text-[18px]">iPhone accessories</p>
             <ChevronRightIcon className="w-5 h-5 ml-3 text-[#0066CC]" />

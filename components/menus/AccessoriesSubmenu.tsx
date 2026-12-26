@@ -18,12 +18,12 @@ const Items: SubmenuItem[] = [
   { src: "https://Thundermac-Images.b-cdn.net/mac/accessories.svg", label: "Mac Accessories", width: 33, height: 34, path: "mac-accessories" },
   { src: "https://Thundermac-Images.b-cdn.net/iphone/iphone_accessories.svg", label: "iPhone Accessories", width: 33, height: 34, path: "iphone-accessories" },
   { src: "https://Thundermac-Images.b-cdn.net/ipad/accessories.svg", label: "iPad Accessories", width: 30, height: 56, path: "ipad-accessories" },
-  { src: "https://Thundermac-Images.b-cdn.net/watch/accessories.svg", label: "Watch Accessories", width: 22, height: 56, path: "watch-accesories" },
+  { src: "https://Thundermac-Images.b-cdn.net/watch/accessories.svg", label: "Watch Accessories", width: 22, height: 56, path: "watch-accessories" },
 ];
 
 
 export default function TvSubmenu() {
-  const pathname = usePathname(); // e.g. "/TV-Home/homepod"
+  const pathname = usePathname(); // e.g. "/tv-home/homepod"
   const current = pathname?.replace(/\/+$/, '').toLowerCase() ?? '';
   const [isVisible, setIsVisible] = useState(false);
 

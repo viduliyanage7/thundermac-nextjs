@@ -9,6 +9,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { draftRawToHtml } from '@/lib/draft';
+import type { DefaultSelection } from '@/lib/default-variant';
 type Product = {
   id: number;
   name: string;
@@ -29,10 +30,11 @@ type VariantGroup = {
 type Props = {
   product: Product;
   variantGroups: VariantGroup[];
+  selection?: DefaultSelection;
 };
 
 
-export default function ProductDetails({ product, variantGroups }: Props) {
+export default function ProductDetails({ product, variantGroups, selection }: Props) {
   const [mainImage, setMainImageState] = useState<string>(product.main_image);
   const shortDescriptionHtml = useMemo(
     () => draftRawToHtml(product.short_description),
@@ -166,7 +168,7 @@ export default function ProductDetails({ product, variantGroups }: Props) {
 
       {/* Product Info Section */}
       <div>
-        <p className="text-[25px] font-normal mb-2">{product.name}</p>
+        <h1 className="text-[25px] font-normal mb-2">{product.name}</h1>
         <VariantSelector
           setMainImage={setMainImage}
           setImages={updateImages}
@@ -176,6 +178,7 @@ export default function ProductDetails({ product, variantGroups }: Props) {
           pre_order={product.pre_order}
           inventory={product.inventory} 
           productName={product.name}
+          selection={selection}
         />
         <div
           className="rich-text text-sm text-[#6E6E73] mt-10"

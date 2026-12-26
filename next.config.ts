@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: '/accessories/watch-accesories', destination: '/accessories/watch-accessories', permanent: true },
+      { source: '/iphone/accessories', destination: '/iphone/iphone-accessories', permanent: true },
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'www\\.thundermac\\.com' }],

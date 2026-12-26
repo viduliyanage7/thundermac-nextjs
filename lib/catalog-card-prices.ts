@@ -1,47 +1,44 @@
 import type { RowDataPacket } from 'mysql2';
 import pool from './db';
+import type { DefaultSelection } from './default-variant';
 
-type DefaultPriceRequest = {
-  productId: number;
-  variants: string[];
-};
+/**
+ * The variation to preselect for each product: the cheapest one in stock that has a price,
+ * otherwise the cheapest one with a price. Products with no priced variation are left out.
+ */
+export async function getDefaultSelections(productIds: number[]) {
+  const selections = new Map<number, DefaultSelection>();
+  if (!productIds.length) return selections;
 
-export async function getDefaultCardPrices(requests: DefaultPriceRequest[]) {
-  const selections = requests.flatMap(({ productId, variants }) =>
-    variants.map(name => [productId, name, variants.length] as const)
-  );
-  if (!selections.length) return new Map<number, number>();
-
-  const selectionSql = selections
-    .map(() => 'SELECT ? AS product_id, ? AS variant_name, ? AS required_count')
-    .join(' UNION ALL ');
   const [rows] = await pool.query<(RowDataPacket & {
     product_id: number;
-    regular_price: number | string | null;
+    pv_id: number;
+    regular_price: number | string;
+    inventory: number | null;
+    variant_name: string | null;
   })[]>(`
-    SELECT pv.product_id, pv.regular_price
+    SELECT pv.product_id, pv.pv_id, pv.regular_price, pv.inventory, av.variant_name
     FROM product_variations pv
-    JOIN (
-      SELECT candidates.product_id, MIN(candidates.pv_id) AS pv_id
-      FROM (
-        SELECT variation.product_id, variation.pv_id
-        FROM (${selectionSql}) selection
-        JOIN product_variations variation ON variation.product_id = selection.product_id
-        JOIN variation_attributes va ON va.pv_id = variation.pv_id
-        JOIN attribute_values av ON av.id = va.variation_id
-          AND av.variant_name = selection.variant_name
-        GROUP BY variation.product_id, variation.pv_id
-        HAVING COUNT(DISTINCT av.variant_name) = MAX(selection.required_count)
-      ) candidates
-      GROUP BY candidates.product_id
-    ) matched ON matched.product_id = pv.product_id AND matched.pv_id = pv.pv_id
-  `, selections.flat());
+    LEFT JOIN variation_attributes va ON va.pv_id = pv.pv_id
+    LEFT JOIN attribute_values av ON av.id = va.variation_id
+    WHERE pv.product_id IN (${productIds.map(() => '?').join(',')}) AND pv.regular_price > 0
+    ORDER BY pv.product_id, COALESCE(pv.inventory, 0) > 0 DESC, pv.regular_price, pv.pv_id
+  `, productIds);
 
-  const prices = new Map<number, number>();
+  const chosen = new Map<number, number>();
   for (const row of rows) {
-    if (row.regular_price !== null && Number.isFinite(Number(row.regular_price))) {
-      prices.set(Number(row.product_id), Number(row.regular_price));
+    const id = Number(row.product_id);
+    if (!chosen.has(id)) {
+      chosen.set(id, row.pv_id);
+      selections.set(id, {
+        price: Number(row.regular_price),
+        variants: [],
+        inStock: Number(row.inventory) > 0,
+      });
+    }
+    if (chosen.get(id) === row.pv_id && row.variant_name) {
+      selections.get(id)!.variants.push(row.variant_name.trim());
     }
   }
-  return prices;
+  return selections;
 }

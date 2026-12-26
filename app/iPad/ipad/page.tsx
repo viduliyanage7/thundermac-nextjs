@@ -6,6 +6,7 @@ import ProductCards from '@/app/productCard';
 import pool from '@/lib/db';
 import { RowDataPacket } from 'mysql2';
 import Essentials from '../essentials';
+import Breadcrumbs, { crumbsForPath } from '@/components/seo/Breadcrumbs';
 
 export const metadata = storefrontMetadata("/ipad/ipad");
 
@@ -76,7 +77,8 @@ ORDER BY p.sort_order;
     <div>
       <div className="md:p-0 max-w-[2000px] mx-auto mt-[200px] md:mt-[0px]">
         <div className="max-w-[1400px] w-full mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-4 mb-0 pb-7 lg:pt-20 items-center">
-          <p className="md:text-[57px] font-bold text-left text-[37px]">iPad</p>
+          <h1 className="md:text-[57px] font-bold text-left text-[37px]">iPad</h1>
+          <Breadcrumbs crumbs={crumbsForPath("/ipad/ipad")} />
         </div>
 
         <div className="pl-6 pr-6 md:pl-20 md:pr-20  grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4">
