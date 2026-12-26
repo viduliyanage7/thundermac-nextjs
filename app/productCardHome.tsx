@@ -4,13 +4,15 @@ import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getProductPath } from '@/lib/slug';
+import { pickDefault, type DefaultSelection } from '@/lib/default-variant';
 
 import type { getHomeCardOptions, HomeCardProduct } from './Home/card-options';
 
-function ProductCard({ product, options, defaultPrice }: {
+function ProductCard({ product, options, defaultPrice, selection }: {
   product: HomeCardProduct;
   options: ReturnType<typeof getHomeCardOptions>;
   defaultPrice: number;
+  selection?: DefaultSelection;
 }) {
   const colors = product.colours?.split(',').map(color => color.trim()).filter(Boolean) ?? [];
   const {
@@ -21,10 +23,10 @@ function ProductCard({ product, options, defaultPrice }: {
   } = options;
 
   const [selectedColor, setSelectedColor] = useState<string | null>(colors[0] ?? null);
-  const [selectedStorage, setSelectedStorage] = useState(sortedStorageVariants[0]);
-  const [selectedMemory, setSelectedMemory] = useState(sortedMemoryVariants[0]);
-  const [selectedConnectivity, setSelectedConnectivity] = useState(sortedConnectivityVariants[0]);
-  const [selectedCaseSize, setSelectedCaseSize] = useState(sortedCaseSizeVariants[0]);
+  const [selectedStorage, setSelectedStorage] = useState(pickDefault(sortedStorageVariants, selection));
+  const [selectedMemory, setSelectedMemory] = useState(pickDefault(sortedMemoryVariants, selection));
+  const [selectedConnectivity, setSelectedConnectivity] = useState(pickDefault(sortedConnectivityVariants, selection));
+  const [selectedCaseSize, setSelectedCaseSize] = useState(pickDefault(sortedCaseSizeVariants, selection));
 
   // Map color → image
   const colorImageMap = useMemo(() => {
@@ -50,9 +52,9 @@ function ProductCard({ product, options, defaultPrice }: {
     [sortedCaseSizeVariants, selectedCaseSize],
   ] as const;
   const selectedVariants = selections.flatMap(([list, selected]) =>
-    list.length ? [list.includes(selected) ? selected : list[0]] : []
+    list.length ? [list.includes(selected) ? selected : pickDefault(list, selection)] : []
   );
-  const request = selections.some(([list, selected]) => list.includes(selected) && selected !== list[0])
+  const request = selections.some(([list, selected]) => list.includes(selected) && selected !== pickDefault(list, selection))
     ? JSON.stringify({ productId: product.id, selectedVariants })
     : null;
   const price = request && request === quotedPrice?.request ? quotedPrice.price : defaultPrice;
@@ -158,7 +160,7 @@ function ProductCard({ product, options, defaultPrice }: {
             ) : (
               <>
                 <p className="text-[12px] font-medium text-[#86868B]">Cash price</p>
-                <p className="mt-0.5 text-[17px] font-medium text-[#86868B]">Not available</p>
+                <p className="mt-0.5 text-[17px] font-medium text-[#86868B]">Contact us for price</p>
               </>
             )}
           </div>

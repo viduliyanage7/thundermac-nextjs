@@ -11,7 +11,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { cache } from 'react';
 import { siteOrigin } from '@/lib/seo';
 import { draftToPlainText, truncateAtWord } from '@/lib/draft';
-import { getDefaultCardPrices } from '@/lib/catalog-card-prices';
+import { getDefaultSelections } from '@/lib/catalog-card-prices';
 import JsonLd from '@/components/seo/JsonLd';
 import Breadcrumbs, { crumbsForPath } from '@/components/seo/Breadcrumbs';
 import { resolveProductBySlug } from '@/lib/productLookup';
@@ -148,34 +148,43 @@ ORDER BY
   );
 
   if (!rows.length) notFound();
-  return { rows, canonicalSlug: resolved.canonicalSlug };
+
+  // Price, stock and preselected options all come from the same variation.
+  const selection = (await getDefaultSelections([resolved.id])).get(resolved.id);
+  const row = rows[0];
+  const price = Number(selection?.price ?? row.price ?? 0);
+  const inStock = Number(row.inventory) > 0 && (selection?.inStock ?? true);
+  // Pre-order pages do not show a price.
+  const showsPrice = !row.pre_order && price > 0;
+
+  return { rows, canonicalSlug: resolved.canonicalSlug, selection, price, inStock, showsPrice };
 });
 
 const imageUrl = (file: string) => `https://web.thundermac.com/img/${encodeURIComponent(file)}`;
 
 /** "{name} Price in Sri Lanka | Thundermac", dropping parts that would make it too long. */
-function productTitle(name: string): string {
-  const priced = `${name.trim()} Price in Sri Lanka`;
+function productTitle(name: string, showsPrice: boolean): string {
+  const priced = `${name.trim()} ${showsPrice ? 'Price ' : ''}in Sri Lanka`;
   const branded = `${priced} | Thundermac`;
   if (branded.length <= 60) return branded;
   return priced.length <= 60 ? priced : name.trim();
 }
 
-function productDescription(product: ProductRow): string {
+function productDescription(product: ProductRow, showsPrice: boolean): string {
   const text =
     draftToPlainText(product.short_description) || draftToPlainText(product.description);
   const name = product.name.trim();
   return text
     ? truncateAtWord(text.startsWith(name) ? text : `${name}: ${text}`)
-    : `View the price, options and availability for ${name} at Thundermac in Sri Lanka.`;
+    : `View ${showsPrice ? 'the price, ' : ''}options and availability for ${name} at Thundermac in Sri Lanka.`;
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { rows, canonicalSlug } = await getProductRows(slug);
+  const { rows, canonicalSlug, showsPrice } = await getProductRows(slug);
   const product = rows[0];
-  const title = productTitle(product.name);
-  const description = productDescription(product);
+  const title = productTitle(product.name, showsPrice);
+  const description = productDescription(product, showsPrice);
   const canonicalUrl = new URL(`/products/${canonicalSlug}`, siteOrigin);
   const images = product.main_image
     ? [{ url: imageUrl(product.main_image), alt: product.name }]
@@ -200,11 +209,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const { rows, canonicalSlug } = await getProductRows(slug);
+  const { rows, canonicalSlug, selection, price, inStock, showsPrice } = await getProductRows(slug);
   const rawProduct = rows[0];
   const product = {
     ...rawProduct,
-    price: rawProduct.price ?? 0,
+    price,
+    inventory: inStock ? rawProduct.inventory : 0,
   };
   const variantGroups: VariantGroup[] = rows.map(row => ({
     attribute_name: row.attribute_name,
@@ -242,6 +252,10 @@ async function ProductPage({ params }: ProductPageProps) {
         `,
       upsellProductIds
     );
+    const upsellSelections = await getDefaultSelections(upsellProductIds);
+    for (const item of upsellRows) {
+      item.price = upsellSelections.get(item.id)?.price ?? Number(item.price ?? 0);
+    }
     upsellProducts = upsellRows;
   }
 
@@ -266,24 +280,16 @@ async function ProductPage({ params }: ProductPageProps) {
   );
   const facts = factRows[0];
 
-  // The price shoppers see is the one for the preselected variant, so publish that one.
-  const defaultVariants = variantGroups
-    .filter(group => group.variants && !group.variants.includes('#'))
-    .map(group => group.variants.split(',')[0].split(':')[0]);
-  const variantPrices = await getDefaultCardPrices([
-    { productId: rawProduct.id, variants: defaultVariants },
-  ]);
-  const price = Number(variantPrices.get(rawProduct.id) ?? product.price);
   const url = new URL(`/products/${canonicalSlug}`, siteOrigin).href;
   const images = [rawProduct.main_image, ...(rawProduct.sub_images?.split(',') ?? [])]
     .filter(Boolean)
     .map(imageUrl);
-  // Pre-order pages show no price, and Google rejects a Product without an offer.
-  const productSchema = !rawProduct.pre_order && price > 0 ? {
+  // Google rejects a Product without an offer, so unpriced pages get none.
+  const productSchema = showsPrice ? {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name.trim(),
-    description: productDescription(rawProduct),
+    description: productDescription(rawProduct, showsPrice),
     ...(images.length ? { image: images } : {}),
     ...(facts?.brand ? { brand: { '@type': 'Brand', name: facts.brand.trim() } } : {}),
     offers: {
@@ -291,7 +297,7 @@ async function ProductPage({ params }: ProductPageProps) {
       url,
       priceCurrency: 'LKR',
       price,
-      availability: `https://schema.org/${Number(rawProduct.inventory) > 0 ? 'InStock' : 'OutOfStock'}`,
+      availability: `https://schema.org/${inStock ? 'InStock' : 'OutOfStock'}`,
       ...(facts?.pre_owned ? { itemCondition: 'https://schema.org/UsedCondition' } : {}),
     },
   } : null;
@@ -309,7 +315,7 @@ async function ProductPage({ params }: ProductPageProps) {
 
       {/* ProductDetails – 75% */}
       <div className="md:col-span-3">
-        <ProductDetails product={product} variantGroups={variantGroups} />
+        <ProductDetails product={product} variantGroups={variantGroups} selection={selection} />
       </div>
 
       {/* UpsellProducts – 25% */}
@@ -334,7 +340,9 @@ async function ProductPage({ params }: ProductPageProps) {
                 <div className="flex-1">
                   <p className="text-sm font-medium">{item.name}</p>
                   <p className="text-[#0071E3] font-semibold text-[15px]">
-                    Rs {item.price}
+                    {Number(item.price) > 0
+                      ? `Rs ${Number(item.price).toLocaleString('en-US')}`
+                      : 'Contact us for price'}
                   </p>
                   <AddToCartButton
                     productId={item.id}

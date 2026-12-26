@@ -2,21 +2,25 @@
 
 import { useEffect, useState } from 'react';
 import type { getCardOptions } from './card-options';
+import { pickDefault, type DefaultSelection } from '@/lib/default-variant';
 
 type Props = {
   options: ReturnType<typeof getCardOptions>;
   price: number;
+  selection?: DefaultSelection;
   id: number;
   setImage: (image: string | null) => void;
 };
 
-export default function VariantSelector({ options, price: initialPrice, id, setImage }: Props) {
+export default function VariantSelector({ options, price: initialPrice, selection, id, setImage }: Props) {
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
   const [quotedPrice, setQuotedPrice] = useState<{ request: string; price: number } | null>(null);
 
   const priceGroups = options.filter(group => !group.isColor);
-  const selectedPrices = priceGroups.map(group => selectedVariants[group.attribute] ?? group.items[0].name);
-  const request = priceGroups.some((group, index) => selectedPrices[index] !== group.items[0].name)
+  const defaultName = (group: (typeof options)[number]) =>
+    group.isColor ? group.items[0].name : pickDefault(group.items.map(item => item.name), selection);
+  const selectedPrices = priceGroups.map(group => selectedVariants[group.attribute] ?? defaultName(group));
+  const request = priceGroups.some((group, index) => selectedPrices[index] !== defaultName(group))
     ? JSON.stringify({ productId: id, selectedVariants: selectedPrices })
     : null;
   const price = request && request === quotedPrice?.request ? quotedPrice.price : initialPrice;
@@ -44,7 +48,7 @@ export default function VariantSelector({ options, price: initialPrice, id, setI
   }, [request]);
 
   const handleVariantSelect = (group: Props['options'][number], item: Props['options'][number]['items'][number]) => {
-    const previous = selectedVariants[group.attribute] ?? group.items[0].name;
+    const previous = selectedVariants[group.attribute] ?? defaultName(group);
     if (previous === item.name) return;
 
     setSelectedVariants(selection => ({ ...selection, [group.attribute]: item.name }));
@@ -81,7 +85,7 @@ export default function VariantSelector({ options, price: initialPrice, id, setI
           <>
             <p className="text-[12px] font-medium text-[#86868B]">Cash price</p>
             <p className="mt-0.5 text-[17px] font-medium text-[#86868B]">
-              {price == null ? 'Select a variant to see price' : 'Not available'}
+              {price == null ? 'Select a variant to see price' : 'Contact us for price'}
             </p>
           </>
         )}
@@ -92,7 +96,7 @@ export default function VariantSelector({ options, price: initialPrice, id, setI
       {/* Variant Groups */}
       {options.map((group) => {
         const items = group.items;
-        const selected = selectedVariants[group.attribute] ?? items[0].name;
+        const selected = selectedVariants[group.attribute] ?? defaultName(group);
         const isColor = group.isColor;
 
         // Optional: show a “+N” chip after first 6 colors

@@ -2,7 +2,7 @@
 import ScrollButtons from './ScrollButtons.client';
 import ProductCard from '../productCardHome';
 
-import { getDefaultCardPrices } from '@/lib/catalog-card-prices';
+import { getDefaultSelections } from '@/lib/catalog-card-prices';
 import { getHomeCardOptions, type HomeCardProduct } from './card-options';
 
 export type DataRow = HomeCardProduct;
@@ -17,10 +17,7 @@ export default async function ProductNavigator({
   const scrollId = `product-scroll-${encodeURIComponent(category)}`;
 
   const cards = products.map(product => ({ product, options: getHomeCardOptions(product) }));
-  const prices = await getDefaultCardPrices(cards.map(({ product, options }) => ({
-    productId: product.id,
-    variants: Object.values(options).flatMap(list => list.slice(0, 1)),
-  })));
+  const selections = await getDefaultSelections(products.map(({ id }) => id));
 
   return (
     <div className="pt-10 relative">
@@ -43,7 +40,8 @@ export default async function ProductNavigator({
                 <ProductCard
                   product={product}
                   options={options}
-                  defaultPrice={prices.get(product.id) ?? product.price ?? 0}
+                  defaultPrice={selections.get(product.id)?.price ?? product.price ?? 0}
+                  selection={selections.get(product.id)}
                 />
               </div>
             ))}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getDefaultCardPrices } from '@/lib/catalog-card-prices';
+import { getDefaultSelections } from '@/lib/catalog-card-prices';
 import { getProductPath } from '@/lib/slug';
 import { getCardData, getProductCardRows } from './productCardDetails/ProductCardVariants';
 import ProductDetails from './productCardDetails/ProductDetails';
@@ -8,9 +8,7 @@ export default async function ProductCards({ products }: { products: { id: numbe
   const rowsByProduct = await getProductCardRows(products.map(({ id }) => id));
 
   const cards = products.map(({ id }) => ({ id, data: getCardData(rowsByProduct.get(id) ?? []) }));
-  const prices = await getDefaultCardPrices(cards.flatMap(({ id, data }) =>
-    data ? [{ productId: id, variants: data.defaultVariants }] : []
-  ));
+  const selections = await getDefaultSelections(products.map(({ id }) => id));
 
   return cards.map(({ id, data }) => (
     <Link href={getProductPath(data?.product.name, id)} key={id} className="group block rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-4">
@@ -20,7 +18,8 @@ export default async function ProductCards({ products }: { products: { id: numbe
             <ProductDetails
               product={data.product}
               options={data.options}
-              defaultPrice={prices.get(id) ?? data.product.price}
+              defaultPrice={selections.get(id)?.price ?? data.product.price}
+              selection={selections.get(id)}
             />
           ) : (
             <div className="p-10">Product not found.</div>

@@ -5,14 +5,16 @@ import { useState } from 'react';
 import Image from 'next/image';
 import VariantSelector from './VariantSelector';
 import type { getCardOptions } from './card-options';
+import type { DefaultSelection } from '@/lib/default-variant';
 
 type Props = {
   product: { id: number; name: string; main_image: string };
   options: ReturnType<typeof getCardOptions>;
   defaultPrice: number;
+  selection?: DefaultSelection;
 };
 
-export default function ProductDetails({ product, options, defaultPrice }: Props) {
+export default function ProductDetails({ product, options, defaultPrice, selection }: Props) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const mainImage = selectedImage ?? product.main_image;
 
@@ -38,6 +40,7 @@ export default function ProductDetails({ product, options, defaultPrice }: Props
           setImage={setSelectedImage}
           options={options}
           price={defaultPrice}
+          selection={selection}
           id={product.id}
         />
       </div>

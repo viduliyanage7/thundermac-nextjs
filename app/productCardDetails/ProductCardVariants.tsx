@@ -142,6 +142,5 @@ export function getCardData(rows: ProductRow[]) {
             price: rawProduct.price ?? 0,
         },
         options,
-        defaultVariants: options.filter(group => !group.isColor).map(group => group.items[0].name),
     };
 }
